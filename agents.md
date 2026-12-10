@@ -192,7 +192,7 @@
 | E12 | 미사용 템플릿 | `search/search_box.html`(파라미터 이름이 `query`라 뷰의 `q`와 다르다), `tags/sidebar_menu.html`, `tags/table_of_contents_menu.html`을 어디서도 쓰지 않는다(`features.json` inert) |
 | E13 | 검색 결과 | DB 백엔드에서는 About 등 일반 페이지가 검색되지 않는다(`SEARCH-01-boundary-about-page-not-searched`) |
 | E14 | 검색 오탐(**Wagtail 4.1에서 해소, 사용자 승인**) | 레거시 검색은 id가 같은 다른 타입 객체의 인덱스를 섞었다(이미지 39 "Rye Bread" → 빵 39 Bagel). 그래서 `bread`·`rye` 검색에 Bagel이 나왔다. 4.1부터 나오지 않으며, 기대값을 바꾸고 `SEARCH-01-boundary-image-title-not-leaking`으로 지킨다 |
-| E15 | fixture의 폼 제출 데이터 | `bakerydemo.json`의 `form_data`가 JSON 문자열이다. Wagtail 3.0+의 JSON 컬럼에 새로 적재하면 문자열 그대로 들어간다(기존 DB를 migrate하면 객체로 바뀐다). 관리자 폼 제출 목록에서 문제가 될 수 있다(관리자 화면은 범위 밖, 기록만 한다) |
+| E15 | fixture의 폼 제출 데이터(**Wagtail 5.0 단계에서 해소**) | `bakerydemo.json`의 `form_data`가 JSON 문자열이었다. Wagtail 3.0+의 JSON 컬럼에 새로 적재하면 문자열로 들어가 관리자 폼 제출 목록이 500 오류였다. fixture를 객체로 바꿨다(내용 동일). 기존 DB는 migrate가 변환하므로 영향이 없다 |
 
 ---
 
@@ -252,7 +252,9 @@
 | 1 | 3.10 | 4.0.10 | 3.0.3 | 완료 | `wagtail.core`→`wagtail`, `edit_handlers`→`panels`, `FieldPanel` 통일, StreamField `use_json_field`, `WAGTAILADMIN_BASE_URL`, wagtailfontawesome 1.2.1 + setuptools 고정 |
 | 2 | 3.10 | 4.0.10 | 4.0.4 | 완료 | 코드 변경 없음 |
 | 3 | 3.10 | 4.0.10 | 4.1.9 LTS | 완료 | 검색 오탐 해소(E14, 테스트 기대값 변경 승인) |
-| 다음 | | | 5.0 → 5.1 → 5.2 LTS … → 8.1 | 예정 | Django 4.2, Python 3.12, `Query` 이전(D6), modeladmin(D5), wagtailfontawesome 제거(D7) |
+| 4 | 3.10 | 4.1.13 | 4.1.9 | 완료 | django-taggit 3.1(2.x는 Django 4.1에서 태그 경로가 깨짐) |
+| 5 | 3.10 | 4.1.13 | 5.0.5 | 완료 | wagtailfontawesome 제거(D7): 사이트용 FA 4.7 CSS·폰트를 static에 동일 파일로 두고, 관리자·블록 아이콘은 내장 SVG로. `Query` → `wagtail.contrib.search_promotions`(D6, 기존 DB는 Wagtail 마이그레이션이 복사, fixture는 모델 라벨 변경). fixture `form_data` 객체화(E15) |
+| 다음 | | | 5.1 → 5.2 LTS … → 8.1 | 예정 | Django 4.2, Python 3.12, modeladmin(D5) |
 
 **작업 환경**: `.venv`는 레거시 기준점(`main`)용으로 그대로 두고, 업그레이드는 `.venv-upgrade`(git 제외)에서 한다. 업그레이드 브랜치에서는 레거시 `.venv`로 서버를 띄울 수 없다(import 경로가 바뀜). 레거시 서버가 필요하면 `main`을 체크아웃한다.
 

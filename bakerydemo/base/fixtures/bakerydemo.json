@@ -1133,34 +1133,34 @@
   "model": "wagtailforms.formsubmission",
   "pk": 1,
   "fields": {
-    "form_data": "{\"purpose\": \"Feedback\", \"subject\": \"What's up?\", \"body\": \"Love what you guys are doing with the site so far.\", \"your_name\": \"Scot Hacker\", \"your_email\": \"shacker@birdhouse.org\"}",
+    "form_data": {"purpose": "Feedback", "subject": "What's up?", "body": "Love what you guys are doing with the site so far.", "your_name": "Scot Hacker", "your_email": "shacker@birdhouse.org"},
     "page": 69,
     "submit_time": "2019-02-15T16:56:48.939Z"
   }
 },
 {
-  "model": "wagtailsearch.query",
+  "model": "wagtailsearchpromotions.query",
   "pk": 1,
   "fields": {
     "query_string": "chocolate"
   }
 },
 {
-  "model": "wagtailsearch.query",
+  "model": "wagtailsearchpromotions.query",
   "pk": 2,
   "fields": {
     "query_string": "london"
   }
 },
 {
-  "model": "wagtailsearch.query",
+  "model": "wagtailsearchpromotions.query",
   "pk": 3,
   "fields": {
     "query_string": "circus"
   }
 },
 {
-  "model": "wagtailsearch.querydailyhits",
+  "model": "wagtailsearchpromotions.querydailyhits",
   "pk": 1,
   "fields": {
     "query": 1,
@@ -1169,7 +1169,7 @@
   }
 },
 {
-  "model": "wagtailsearch.querydailyhits",
+  "model": "wagtailsearchpromotions.querydailyhits",
   "pk": 2,
   "fields": {
     "query": 2,
@@ -1178,7 +1178,7 @@
   }
 },
 {
-  "model": "wagtailsearch.querydailyhits",
+  "model": "wagtailsearchpromotions.querydailyhits",
   "pk": 3,
   "fields": {
     "query": 3,

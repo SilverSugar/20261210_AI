@@ -62,7 +62,6 @@ INSTALLED_APPS = [
     'rest_framework',
     'modelcluster',
     'taggit',
-    'wagtailfontawesome',
     'debug_toolbar',
 
     'django.contrib.admin',
