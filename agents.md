@@ -259,7 +259,9 @@
 | 8 | 3.10 | 4.2.30 | 5.2.8 LTS | 완료 | 코드 변경 없음(django-filter 23.5) |
 | 9 | **3.12.16** | 4.2.30 | 5.2.8 | 완료 | 가상환경 `.venv312`, `runtime.txt` 3.12.16. 코드 변경 없음 |
 | 10 | 3.12.16 | 4.2.30 | 6.0.6 | 완료 | fixture 페이지 권한 `permission_type` → `permission` 자연 키, `use_json_field` 제거, taggit 상한 해제(5.0.1). **작업본 DB는 5.2 경유 필수**(아래) |
-| 다음 | | | 6.1 → … → 8.1 | 예정 | Django 5.2(6.3), Django 6.0(7.3) |
+| 11 | 3.12.16 | 4.2.30 | 6.1.3 → 6.2.4 → 6.3.8 LTS | 완료 | 코드 변경 없음 |
+| 12 | 3.12.16 | **5.2.20 LTS** | 6.3.8 | 완료 | django-debug-toolbar 8.0, 운영 의존성 갱신(django-storages 1.14·whitenoise 6·dj-database-url 2 등) |
+| 남음 | | 6.0 | 6.4 → 7.0 LTS → 7.1 → 7.2 → 7.3 → 7.4 LTS → 8.0 → 8.1 | 예정 | 아래 '남은 작업' |
 
 **작업 환경**: `.venv`는 레거시 기준점(`main`)용으로 그대로 두고, 업그레이드는 `.venv-upgrade`(Python 3.10, 단계 1–8)와 `.venv312`(Python 3.12, 단계 9부터)에서 한다(둘 다 git 제외). 업그레이드 브랜치에서는 레거시 `.venv`로 서버를 띄울 수 없다(import 경로가 바뀜). 레거시 서버가 필요하면 `main`을 체크아웃한다.
 
@@ -269,3 +271,14 @@
 3. 목표 판 코드에서 `manage.py migrate`
 4. `manage.py rebuild_references_index` (Wagtail 4.1 필수: 이미지·문서 사용처 집계)
 5. `manage.py update_index`(검색 인덱스)
+
+**남은 작업**(2026-12-10 중단 시점, 브랜치 `upgrade-wagtail-v8.1`)
+1. Wagtail 6.4: 검색 인덱스 갱신이 백그라운드 작업(on_commit)이 된다 → 트랜잭션 안에서 글을 만들고 검색하는 SEARCH-02 등이 영향을 받을 수 있다
+2. Wagtail 7.0 LTS: 스니펫 메뉴가 자체 메뉴가 없는 것만 보인다(`WAGTAILSNIPPETS_MENU_SHOW_ALL`), ModelViewSet 주소 형식 변경
+3. Wagtail 7.2: `WAGTAILSEARCH_BACKENDS['default']['INDEX']` 폐기(8.0 삭제) → 제거. 검색이 django-modelsearch 로 위임
+4. Wagtail 7.3: fixture 의 페이지에 `locale` 을 명시해야 한다. 이 단계에서 Django 6.0 으로
+5. Wagtail 7.4 LTS(Django 4.2 지원 종료), 8.0(AVIF·WebP 변환 기본값, 리스트 버튼 클래스 삭제), 8.1(i18n 사이트맵에 다른 언어·alternate 링크)
+6. 결정 필요: 운영 검색엔진(D8). production.py 는 ES5 설정이라 Wagtail 6+ 에서 동작하지 않는다
+7. 배포 설정 정리(E5): Dockerfile(python:3.9)·Vagrant·Gitpod·Travis
+8. 마무리: 단계마다 회귀 테스트·DB check(5.2 경유본)·관리자 점검, 달성 조건 4절 확인, 브랜치 push·병합
+
