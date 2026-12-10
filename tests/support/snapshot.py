@@ -4,6 +4,7 @@
 - dict: 기준점에 있던 키는 반드시 있고 값이 같아야 한다. 새로 생긴 키는 허용한다(added 로 보고).
 - list: 길이와 순서가 같아야 하고, 원소끼리 같은 규칙으로 비교한다.
 - 그 밖의 값: 같아야 한다.
+- 기준점이 JSON 텍스트이고 새 값이 JSON 값(dict·list)이면 텍스트를 풀어 내용으로 비교한다(컬럼 형식만 바뀐 경우).
 저장: pytest --snapshot-update (기준점을 다시 뜰 때만. 업그레이드 단계에서는 쓰지 않는다)
 """
 import json
@@ -16,6 +17,12 @@ UPDATE = False  # conftest 가 --snapshot-update 로 켠다
 def compare(expected, actual, path='$'):
     """(diffs, added) 를 돌려준다. diffs 가 비어 있으면 일치."""
     diffs, added = [], []
+    if isinstance(expected, str) and isinstance(actual, (dict, list)):
+        # 저장 형식만 바뀐 경우(JSON 을 담은 텍스트 컬럼 → JSON 컬럼, 예: Wagtail 3.0 FormSubmission.form_data)는 내용으로 비교한다
+        try:
+            expected = json.loads(expected)
+        except ValueError:
+            pass
     if isinstance(expected, dict) and isinstance(actual, dict):
         for key, value in expected.items():
             if key not in actual:

@@ -163,6 +163,10 @@ def test_case_rejects_malformed_definition(case):
     Case('HARNESS-01-error-key-removed', 'error', given={'a': {'x': 1, 'y': 2}, 'b': {'x': 1}}, expect={'diffs': 1, 'added': 0}),
     Case('HARNESS-01-error-value-changed', 'error', given={'a': {'x': [1, 2]}, 'b': {'x': [1, 3]}}, expect={'diffs': 1, 'added': 0}),
     Case('HARNESS-01-error-list-shorter', 'error', given={'a': [1, 2], 'b': [1]}, expect={'diffs': 1, 'added': 0}),
+    Case('HARNESS-01-normal-json-text-to-json-column', 'normal', given={'a': {'f': '{"x": 1}'}, 'b': {'f': {'x': 1}}},
+         expect={'diffs': 0, 'added': 0}),
+    Case('HARNESS-01-error-json-text-content-changed', 'error', given={'a': {'f': '{"x": 1}'}, 'b': {'f': {'x': 2}}},
+         expect={'diffs': 1, 'added': 0}),
 )
 def test_snapshot_compare_rules(case):
     # Given: 기준점 a, 새 결과 b / When: 비교 / Then: 규칙대로 불일치·추가를 센다
