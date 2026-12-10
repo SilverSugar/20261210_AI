@@ -148,7 +148,7 @@ TIME_ZONE = 'UTC'
 
 USE_I18N = True
 
-USE_L10N = True
+# USE_L10N 은 Django 4.0 부터 기본 True, 5.0 에서 설정 자체가 없어졌다(동작 동일).
 
 USE_TZ = True
 
