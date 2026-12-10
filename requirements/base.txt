@@ -1,6 +1,6 @@
 Django>=4.2,<4.3
 django-dotenv==1.4.1
-wagtail>=6.1,<6.2
+wagtail>=6.2,<6.3
 django-debug-toolbar>=3.2,<4
 # Django 4.1+ 에는 django-taggit 3.0 이상이 필요하다(Wagtail 4.0 릴리스 노트). 2.x 에서는 태그로 거르는 블로그 태그 경로가 깨진다.
 django-taggit>=3.0  # 상한은 Wagtail 이 정한다
