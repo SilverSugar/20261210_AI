@@ -191,6 +191,8 @@
 | E11 | 문의 폼 오류 표시 | 템플릿이 제목(`subject`) 오류 문구만 보여 준다. 이메일 형식이나 빈 본문 오류는 폼만 다시 보이고 문구가 없다(`FORM-03`) |
 | E12 | 미사용 템플릿 | `search/search_box.html`(파라미터 이름이 `query`라 뷰의 `q`와 다르다), `tags/sidebar_menu.html`, `tags/table_of_contents_menu.html`을 어디서도 쓰지 않는다(`features.json` inert) |
 | E13 | 검색 결과 | DB 백엔드에서는 About 등 일반 페이지가 검색되지 않는다(`SEARCH-01-boundary-about-page-not-searched`) |
+| E14 | 검색 오탐(**Wagtail 4.1에서 해소, 사용자 승인**) | 레거시 검색은 id가 같은 다른 타입 객체의 인덱스를 섞었다(이미지 39 "Rye Bread" → 빵 39 Bagel). 그래서 `bread`·`rye` 검색에 Bagel이 나왔다. 4.1부터 나오지 않으며, 기대값을 바꾸고 `SEARCH-01-boundary-image-title-not-leaking`으로 지킨다 |
+| E15 | fixture의 폼 제출 데이터(**Wagtail 5.0 단계에서 해소**) | `bakerydemo.json`의 `form_data`가 JSON 문자열이었다. Wagtail 3.0+의 JSON 컬럼에 새로 적재하면 문자열로 들어가 관리자 폼 제출 목록이 500 오류였다. fixture를 객체로 바꿨다(내용 동일). 기존 DB는 migrate가 변환하므로 영향이 없다 |
 
 ---
 
@@ -233,3 +235,50 @@
 | Parameterized | `tests/support/cases.py` | `Case(id, kind=normal·boundary·error, given, expect)` |
 | 영향 분석 | `tools/impact.py` | Git Diff → 정적 의존 그래프 → 기능 → 테스트. 불명확하면 전체를 돌린다 |
 | 하네스 | `tests/harness/` | 공통 기준 위반과 매핑 누락을 잡는다 |
+
+---
+
+## 7. 업그레이드 진행
+
+공식 가이드(docs.wagtail.org `releases/upgrading`)대로 **기능 릴리스를 하나씩** 올린다. 단계마다 다음을 확인하고 커밋한다.
+- 회귀 테스트 전체 통과
+- `makemigrations --check`
+- `tools/db_snapshot.py check tests/snapshots/db/workdb-legacy.json` 일치
+- Wagtail 폐기 경고(`python -Wa -m pytest`)
+
+| 단계 | Python | Django | Wagtail | 상태 | 주요 변경 |
+|---|---|---|---|---|---|
+| 기준점 | 3.10 | 4.0.10 | 2.16.3 | 완료(`main`) | 회귀 테스트 178개 |
+| 1 | 3.10 | 4.0.10 | 3.0.3 | 완료 | `wagtail.core`→`wagtail`, `edit_handlers`→`panels`, `FieldPanel` 통일, StreamField `use_json_field`, `WAGTAILADMIN_BASE_URL`, wagtailfontawesome 1.2.1 + setuptools 고정 |
+| 2 | 3.10 | 4.0.10 | 4.0.4 | 완료 | 코드 변경 없음 |
+| 3 | 3.10 | 4.0.10 | 4.1.9 LTS | 완료 | 검색 오탐 해소(E14, 테스트 기대값 변경 승인) |
+| 4 | 3.10 | 4.1.13 | 4.1.9 | 완료 | django-taggit 3.1(2.x는 Django 4.1에서 태그 경로가 깨짐) |
+| 5 | 3.10 | 4.1.13 | 5.0.5 | 완료 | wagtailfontawesome 제거(D7): 사이트용 FA 4.7 CSS·폰트를 static에 동일 파일로 두고, 관리자·블록 아이콘은 내장 SVG로. `Query` → `wagtail.contrib.search_promotions`(D6, 기존 DB는 Wagtail 마이그레이션이 복사, fixture는 모델 라벨 변경). fixture `form_data` 객체화(E15) |
+| 6 | 3.10 | 4.2.30 LTS | 5.0.5 | 완료 | `USE_L10N` 제거, production `STORAGES`(Django 5.1에서 옛 설정 삭제) |
+| 7 | 3.10 | 4.2.30 | 5.1.3 | 완료 | ModelAdmin → `SnippetViewSet`/`SnippetViewSetGroup`(D5). 관리자 주소 `/admin/<앱>/<모델>/` → `/admin/snippets/<앱>/<모델>/`. People 검색 인덱스에 직함·자동완성. DB 스냅샷 정규화(권한 자연 키, 페이지 권한 용어) + 기준점을 레거시 환경에서 다시 뜸 |
+| 8 | 3.10 | 4.2.30 | 5.2.8 LTS | 완료 | 코드 변경 없음(django-filter 23.5) |
+| 9 | **3.12.16** | 4.2.30 | 5.2.8 | 완료 | 가상환경 `.venv312`, `runtime.txt` 3.12.16. 코드 변경 없음 |
+| 10 | 3.12.16 | 4.2.30 | 6.0.6 | 완료 | fixture 페이지 권한 `permission_type` → `permission` 자연 키, `use_json_field` 제거, taggit 상한 해제(5.0.1). **작업본 DB는 5.2 경유 필수**(아래) |
+| 11 | 3.12.16 | 4.2.30 | 6.1.3 → 6.2.4 → 6.3.8 LTS | 완료 | 코드 변경 없음 |
+| 12 | 3.12.16 | **5.2.20 LTS** | 6.3.8 | 완료 | django-debug-toolbar 8.0, 운영 의존성 갱신(django-storages 1.14·whitenoise 6·dj-database-url 2 등) |
+| 남음 | | 6.0 | 6.4 → 7.0 LTS → 7.1 → 7.2 → 7.3 → 7.4 LTS → 8.0 → 8.1 | 예정 | 아래 '남은 작업' |
+
+**작업 환경**: `.venv`는 레거시 기준점(`main`)용으로 그대로 두고, 업그레이드는 `.venv-upgrade`(Python 3.10, 단계 1–8)와 `.venv312`(Python 3.12, 단계 9부터)에서 한다(둘 다 git 제외). 업그레이드 브랜치에서는 레거시 `.venv`로 서버를 띄울 수 없다(import 경로가 바뀜). 레거시 서버가 필요하면 `main`을 체크아웃한다.
+
+**작업본 DB에 적용하는 절차**(사본으로 먼저 `check`):
+1. DB 백업
+2. **Wagtail 5.2 경유 migrate**: 5.2 단계 커밋(`dddfacb`)의 코드와 Wagtail 5.2 환경에서 먼저 `manage.py migrate`. Wagtail 6.0은 검색어 기록 복사 마이그레이션(`wagtailsearchpromotions 0004_copy_queries`)을 no-op으로 바꾸고 옛 테이블을 지운다. 그래서 레거시 DB를 6.x 이상 코드로 바로 migrate하면 **검색어 기록과 일별 hit이 사라진다**(DB check로 확인). 검증: `tools/db_snapshot.py check tests/snapshots/db/workdb-legacy.json <5.2 경유 DB>`
+3. 목표 판 코드에서 `manage.py migrate`
+4. `manage.py rebuild_references_index` (Wagtail 4.1 필수: 이미지·문서 사용처 집계)
+5. `manage.py update_index`(검색 인덱스)
+
+**남은 작업**(2026-12-10 중단 시점, 브랜치 `upgrade-wagtail-v8.1`)
+1. Wagtail 6.4: 검색 인덱스 갱신이 백그라운드 작업(on_commit)이 된다 → 트랜잭션 안에서 글을 만들고 검색하는 SEARCH-02 등이 영향을 받을 수 있다
+2. Wagtail 7.0 LTS: 스니펫 메뉴가 자체 메뉴가 없는 것만 보인다(`WAGTAILSNIPPETS_MENU_SHOW_ALL`), ModelViewSet 주소 형식 변경
+3. Wagtail 7.2: `WAGTAILSEARCH_BACKENDS['default']['INDEX']` 폐기(8.0 삭제) → 제거. 검색이 django-modelsearch 로 위임
+4. Wagtail 7.3: fixture 의 페이지에 `locale` 을 명시해야 한다. 이 단계에서 Django 6.0 으로
+5. Wagtail 7.4 LTS(Django 4.2 지원 종료), 8.0(AVIF·WebP 변환 기본값, 리스트 버튼 클래스 삭제), 8.1(i18n 사이트맵에 다른 언어·alternate 링크)
+6. 결정 필요: 운영 검색엔진(D8). production.py 는 ES5 설정이라 Wagtail 6+ 에서 동작하지 않는다
+7. 배포 설정 정리(E5): Dockerfile(python:3.9)·Vagrant·Gitpod·Travis
+8. 마무리: 단계마다 회귀 테스트·DB check(5.2 경유본)·관리자 점검, 달성 조건 4절 확인, 브랜치 push·병합
+

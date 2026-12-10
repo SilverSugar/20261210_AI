@@ -132,7 +132,8 @@ def test_webfonts_and_icon_fonts_referenced_by_css_exist(client):
     # When: CSS 안의 url(...) 을 따라간다
     for url in (u for u in assets if u.endswith('.css')):
         rel = _static_path(url)
-        text = open(finders.find(rel), encoding='utf-8', errors='replace').read()
+        with open(finders.find(rel), encoding='utf-8', errors='replace') as f:
+            text = f.read()
         for ref in re.findall(r'url\(\s*[\'"]?([^\'")]+)', text):
             if ref.startswith(('data:', 'http:', 'https:', '//', '#')):
                 continue

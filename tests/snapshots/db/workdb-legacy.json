@@ -881,26 +881,26 @@
   {
    "name": "Moderators",
    "permissions": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7
+    "access_admin.wagtailadmin.admin",
+    "add_document.wagtaildocs.document",
+    "add_image.wagtailimages.image",
+    "change_document.wagtaildocs.document",
+    "change_image.wagtailimages.image",
+    "delete_document.wagtaildocs.document",
+    "delete_image.wagtailimages.image"
    ],
    "pk": 1
   },
   {
    "name": "Editors",
    "permissions": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7
+    "access_admin.wagtailadmin.admin",
+    "add_document.wagtaildocs.document",
+    "add_image.wagtailimages.image",
+    "change_document.wagtaildocs.document",
+    "change_image.wagtailimages.image",
+    "delete_document.wagtaildocs.document",
+    "delete_image.wagtailimages.image"
    ],
    "pk": 2
   }

@@ -86,8 +86,15 @@ def _row(model, obj, field_names):
     for f in fields:
         row[f.name] = _value(f, obj)
     for m2m in meta.local_many_to_many:
-        row[m2m.name] = sorted(o.pk for o in getattr(obj, m2m.name).all())  # 태그 관리자 포함
+        row[m2m.name] = sorted(_ref(o) for o in getattr(obj, m2m.name).all())  # 태그 관리자 포함
     return row
+
+
+def _ref(obj):
+    """다대다 상대를 가리키는 값. 자연 키가 있으면(예: auth.Permission → codename·앱·모델) 그것을 쓴다.
+    Permission 같은 행은 버전마다 만들어지는 순서가 달라 id 가 바뀌지만 가리키는 대상은 같기 때문."""
+    natural_key = getattr(obj, 'natural_key', None)
+    return '.'.join(str(part) for part in natural_key()) if natural_key else obj.pk
 
 
 def _page_extras(obj):
@@ -98,14 +105,22 @@ def _page_extras(obj):
     return extras
 
 
+# Wagtail 5.1 이 permission_type 문자열을 Django Permission 으로 바꿨다. 레거시 용어로 맞춰 비교한다.
+LEGACY_PAGE_PERMISSION = {
+    'add_page': 'add', 'change_page': 'edit', 'publish_page': 'publish', 'bulk_delete_page': 'bulk_delete',
+    'lock_page': 'lock', 'unlock_page': 'unlock',
+}
+
+
 def _group_page_permissions():
     model = apps.get_model('wagtailcore.GroupPagePermission')
     rows = []
     for gpp in model.objects.select_related('group', 'page').order_by('group__name', 'page__path'):
-        if hasattr(gpp, 'permission_type'):  # Wagtail < 5.1
+        permission = getattr(gpp, 'permission', None)
+        if permission is not None:  # Wagtail >= 5.1: Django Permission FK(add_page, change_page, ...)
+            perm = LEGACY_PAGE_PERMISSION.get(permission.codename, permission.codename)
+        else:  # Wagtail < 5.1: permission_type 문자열(add, edit, publish, ...)
             perm = gpp.permission_type
-        else:  # Wagtail >= 5.1: Django Permission FK (add_page, change_page, ...)
-            perm = gpp.permission.codename.replace('_page', '')
         rows.append({'group': gpp.group.name, 'page': gpp.page.url_path, 'permission': perm})
     return sorted(rows, key=lambda r: (r['group'], r['page'], r['permission']))
 

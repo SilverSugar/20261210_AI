@@ -1,15 +1,17 @@
 -r base.txt
+# 검색: production.py 는 아직 Elasticsearch 5 설정이다. Wagtail 6.0+ 에는 ES5 백엔드가 없어
+# ELASTICSEARCH_ENDPOINT 를 주면 동작하지 않는다. 운영 검색엔진(ES 7·8·9 / OpenSearch) 결정이 필요하다(agents.md D8).
 elasticsearch==5.5.3
 # Additional dependencies for Heroku, AWS, and Google Cloud deployment
-dj-database-url==0.4.1
-uwsgi>=2.0.17,<2.1
-psycopg2>=2.7,<3.0
-whitenoise>=5.0,<5.1
-boto3==1.9.189
-google-cloud-storage==1.20.0
-django-storages>=1.8,<1.9
+# (Django 5.2·6.0 · Python 3.12 에 맞춘 판. 옛 판은 Django 4.0 에서부터 깨져 있었다: django-storages 1.8 의 force_text 등)
+dj-database-url>=2.1
+uwsgi>=2.0.24
+psycopg2>=2.9.9,<3.0
+whitenoise>=6.6
+boto3>=1.34
+google-cloud-storage>=2.14
+django-storages[s3,google]>=1.14
 # For retrieving credentials and signing requests to Elasticsearch
-botocore>=1.12.33,<1.13
-aws-requests-auth==0.4.0
-django-redis==5.2.0
-django_cache_url==2.0.0
+aws-requests-auth==0.4.3
+django-redis>=5.4
+django-cache-url>=3.4

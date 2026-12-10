@@ -4,19 +4,17 @@ from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 
 from modelcluster.fields import ParentalManyToManyField
 
-from wagtail.admin.edit_handlers import (
-    FieldPanel, MultiFieldPanel, StreamFieldPanel
+from wagtail.admin.panels import (
+    FieldPanel, MultiFieldPanel
 )
-from wagtail.core.fields import StreamField
-from wagtail.core.models import Page
+from wagtail.fields import StreamField
+from wagtail.models import Page
 from wagtail.search import index
-from wagtail.snippets.models import register_snippet
-from wagtail.images.edit_handlers import ImageChooserPanel
 
 from bakerydemo.base.blocks import BaseStreamBlock
 
 
-@register_snippet
+# 관리자 등록: bakerydemo/base/wagtail_hooks.py 의 SnippetViewSetGroup (Wagtail 5.1, ModelAdmin 대체)
 class Country(models.Model):
     """
     A Django model to store set of countries of origin.
@@ -37,7 +35,7 @@ class Country(models.Model):
         verbose_name_plural = "Countries of Origin"
 
 
-@register_snippet
+# 관리자 등록: bakerydemo/base/wagtail_hooks.py 의 SnippetViewSetGroup (Wagtail 5.1, ModelAdmin 대체)
 class BreadIngredient(models.Model):
     """
     Standard Django model that is displayed as a snippet within the admin due
@@ -59,7 +57,7 @@ class BreadIngredient(models.Model):
         verbose_name_plural = 'Bread ingredients'
 
 
-@register_snippet
+# 관리자 등록: bakerydemo/base/wagtail_hooks.py 의 SnippetViewSetGroup (Wagtail 5.1, ModelAdmin 대체)
 class BreadType(models.Model):
     """
     A Django model to define the bread type
@@ -124,8 +122,8 @@ class BreadPage(Page):
 
     content_panels = Page.content_panels + [
         FieldPanel('introduction', classname="full"),
-        ImageChooserPanel('image'),
-        StreamFieldPanel('body'),
+        FieldPanel('image'),
+        FieldPanel('body'),
         FieldPanel('origin'),
         FieldPanel('bread_type'),
         MultiFieldPanel(
@@ -171,7 +169,7 @@ class BreadsIndexPage(Page):
 
     content_panels = Page.content_panels + [
         FieldPanel('introduction', classname="full"),
-        ImageChooserPanel('image'),
+        FieldPanel('image'),
     ]
 
     # Can only have BreadPage children
