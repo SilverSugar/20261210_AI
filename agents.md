@@ -254,7 +254,9 @@
 | 3 | 3.10 | 4.0.10 | 4.1.9 LTS | 완료 | 검색 오탐 해소(E14, 테스트 기대값 변경 승인) |
 | 4 | 3.10 | 4.1.13 | 4.1.9 | 완료 | django-taggit 3.1(2.x는 Django 4.1에서 태그 경로가 깨짐) |
 | 5 | 3.10 | 4.1.13 | 5.0.5 | 완료 | wagtailfontawesome 제거(D7): 사이트용 FA 4.7 CSS·폰트를 static에 동일 파일로 두고, 관리자·블록 아이콘은 내장 SVG로. `Query` → `wagtail.contrib.search_promotions`(D6, 기존 DB는 Wagtail 마이그레이션이 복사, fixture는 모델 라벨 변경). fixture `form_data` 객체화(E15) |
-| 다음 | | | 5.1 → 5.2 LTS … → 8.1 | 예정 | Django 4.2, Python 3.12, modeladmin(D5) |
+| 6 | 3.10 | 4.2.30 LTS | 5.0.5 | 완료 | `USE_L10N` 제거, production `STORAGES`(Django 5.1에서 옛 설정 삭제) |
+| 7 | 3.10 | 4.2.30 | 5.1.3 | 완료 | ModelAdmin → `SnippetViewSet`/`SnippetViewSetGroup`(D5). 관리자 주소 `/admin/<앱>/<모델>/` → `/admin/snippets/<앱>/<모델>/`. People 검색 인덱스에 직함·자동완성. DB 스냅샷 정규화(권한 자연 키, 페이지 권한 용어) + 기준점을 레거시 환경에서 다시 뜸 |
+| 다음 | | | 5.2 LTS … → 8.1 | 예정 | Python 3.12, 운영 의존성 |
 
 **작업 환경**: `.venv`는 레거시 기준점(`main`)용으로 그대로 두고, 업그레이드는 `.venv-upgrade`(git 제외)에서 한다. 업그레이드 브랜치에서는 레거시 `.venv`로 서버를 띄울 수 없다(import 경로가 바뀜). 레거시 서버가 필요하면 `main`을 체크아웃한다.
 

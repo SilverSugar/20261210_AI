@@ -13,6 +13,7 @@
         "bakerydemo/*/migrations/*",
         "bakerydemo/base/fixtures/*",
         "bakerydemo/base/management/*",
+        "bakerydemo/base/wagtail_hooks.py",
         "manage.py",
         "requirements.txt",
         "requirements/*",
@@ -56,8 +57,7 @@
       "patterns": [
         "bakerydemo/templates/search/search_box.html",
         "bakerydemo/templates/tags/sidebar_menu.html",
-        "bakerydemo/templates/tags/table_of_contents_menu.html",
-        "bakerydemo/base/wagtail_hooks.py"
+        "bakerydemo/templates/tags/table_of_contents_menu.html"
       ]
     }
   },

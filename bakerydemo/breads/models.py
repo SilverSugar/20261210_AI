@@ -10,12 +10,11 @@ from wagtail.admin.panels import (
 from wagtail.fields import StreamField
 from wagtail.models import Page
 from wagtail.search import index
-from wagtail.snippets.models import register_snippet
 
 from bakerydemo.base.blocks import BaseStreamBlock
 
 
-@register_snippet
+# 관리자 등록: bakerydemo/base/wagtail_hooks.py 의 SnippetViewSetGroup (Wagtail 5.1, ModelAdmin 대체)
 class Country(models.Model):
     """
     A Django model to store set of countries of origin.
@@ -36,7 +35,7 @@ class Country(models.Model):
         verbose_name_plural = "Countries of Origin"
 
 
-@register_snippet
+# 관리자 등록: bakerydemo/base/wagtail_hooks.py 의 SnippetViewSetGroup (Wagtail 5.1, ModelAdmin 대체)
 class BreadIngredient(models.Model):
     """
     Standard Django model that is displayed as a snippet within the admin due
@@ -58,7 +57,7 @@ class BreadIngredient(models.Model):
         verbose_name_plural = 'Bread ingredients'
 
 
-@register_snippet
+# 관리자 등록: bakerydemo/base/wagtail_hooks.py 의 SnippetViewSetGroup (Wagtail 5.1, ModelAdmin 대체)
 class BreadType(models.Model):
     """
     A Django model to define the bread type
