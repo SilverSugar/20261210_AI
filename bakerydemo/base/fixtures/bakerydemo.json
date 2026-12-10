@@ -1455,7 +1455,11 @@
       "Moderators"
     ],
     "page": 1,
-    "permission_type": "add"
+    "permission": [
+      "add_page",
+      "wagtailcore",
+      "page"
+    ]
   }
 },
 {
@@ -1466,7 +1470,11 @@
       "Moderators"
     ],
     "page": 1,
-    "permission_type": "edit"
+    "permission": [
+      "change_page",
+      "wagtailcore",
+      "page"
+    ]
   }
 },
 {
@@ -1477,7 +1485,11 @@
       "Moderators"
     ],
     "page": 1,
-    "permission_type": "publish"
+    "permission": [
+      "publish_page",
+      "wagtailcore",
+      "page"
+    ]
   }
 },
 {
@@ -1488,7 +1500,11 @@
       "Editors"
     ],
     "page": 1,
-    "permission_type": "add"
+    "permission": [
+      "add_page",
+      "wagtailcore",
+      "page"
+    ]
   }
 },
 {
@@ -1499,7 +1515,11 @@
       "Editors"
     ],
     "page": 1,
-    "permission_type": "edit"
+    "permission": [
+      "change_page",
+      "wagtailcore",
+      "page"
+    ]
   }
 },
 {
@@ -1510,7 +1530,11 @@
       "Moderators"
     ],
     "page": 1,
-    "permission_type": "lock"
+    "permission": [
+      "lock_page",
+      "wagtailcore",
+      "page"
+    ]
   }
 },
 {

@@ -258,12 +258,14 @@
 | 7 | 3.10 | 4.2.30 | 5.1.3 | 완료 | ModelAdmin → `SnippetViewSet`/`SnippetViewSetGroup`(D5). 관리자 주소 `/admin/<앱>/<모델>/` → `/admin/snippets/<앱>/<모델>/`. People 검색 인덱스에 직함·자동완성. DB 스냅샷 정규화(권한 자연 키, 페이지 권한 용어) + 기준점을 레거시 환경에서 다시 뜸 |
 | 8 | 3.10 | 4.2.30 | 5.2.8 LTS | 완료 | 코드 변경 없음(django-filter 23.5) |
 | 9 | **3.12.16** | 4.2.30 | 5.2.8 | 완료 | 가상환경 `.venv312`, `runtime.txt` 3.12.16. 코드 변경 없음 |
-| 다음 | | | → 8.1 | 예정 | Wagtail 6.x·7.x·8.x, Django 5.x·6, 운영 의존성 |
+| 10 | 3.12.16 | 4.2.30 | 6.0.6 | 완료 | fixture 페이지 권한 `permission_type` → `permission` 자연 키, `use_json_field` 제거, taggit 상한 해제(5.0.1). **작업본 DB는 5.2 경유 필수**(아래) |
+| 다음 | | | 6.1 → … → 8.1 | 예정 | Django 5.2(6.3), Django 6.0(7.3) |
 
 **작업 환경**: `.venv`는 레거시 기준점(`main`)용으로 그대로 두고, 업그레이드는 `.venv-upgrade`(Python 3.10, 단계 1–8)와 `.venv312`(Python 3.12, 단계 9부터)에서 한다(둘 다 git 제외). 업그레이드 브랜치에서는 레거시 `.venv`로 서버를 띄울 수 없다(import 경로가 바뀜). 레거시 서버가 필요하면 `main`을 체크아웃한다.
 
 **작업본 DB에 적용하는 절차**(사본으로 먼저 `check`):
 1. DB 백업
-2. `manage.py migrate`
-3. `manage.py rebuild_references_index` (Wagtail 4.1 필수: 이미지·문서 사용처 집계)
-4. `manage.py update_index`(검색 인덱스)
+2. **Wagtail 5.2 경유 migrate**: 5.2 단계 커밋(`dddfacb`)의 코드와 Wagtail 5.2 환경에서 먼저 `manage.py migrate`. Wagtail 6.0은 검색어 기록 복사 마이그레이션(`wagtailsearchpromotions 0004_copy_queries`)을 no-op으로 바꾸고 옛 테이블을 지운다. 그래서 레거시 DB를 6.x 이상 코드로 바로 migrate하면 **검색어 기록과 일별 hit이 사라진다**(DB check로 확인). 검증: `tools/db_snapshot.py check tests/snapshots/db/workdb-legacy.json <5.2 경유 DB>`
+3. 목표 판 코드에서 `manage.py migrate`
+4. `manage.py rebuild_references_index` (Wagtail 4.1 필수: 이미지·문서 사용처 집계)
+5. `manage.py update_index`(검색 인덱스)
