@@ -1,0 +1,209 @@
+# agents.md — bakerydemo 현대화 (Wagtail 8.1 · Django 6 · Python 3.12)
+
+이 문서는 이 레포에서 일하는 에이전트와 사람이 따를 작업 기준이다.
+목표는 **동작을 바꾸지 않고 기반만 올리는 것**이다. 새 기능, 디자인 개편, 리팩터링은 범위 밖이다.
+
+---
+
+## 1. 현황
+
+- **프로젝트**: The Wagtail Bakery 데모 사이트. 공개 원본 `wagtail/bakerydemo` 64a1021(2022-04-11)을 그대로 가져왔다.
+- **기준 커밋**: `e6ce35a` (레거시 원본)
+- **원격 저장소**: `origin` = https://github.com/SilverSugar/20261210_AI (private)
+
+| 영역 | 현재 |
+|---|---|
+| Python | `runtime.txt` 3.10.2, `.venv` 3.10.22 (uv 관리, pip 없음 → `uv pip` 사용) |
+| Django | 4.0.10 (`>=4.0,<4.1`) |
+| Wagtail | 2.16.3 (`>=2.16,<2.17`), `wagtailfontawesome` 1.1.4 |
+| 주변 | Pillow 9.5.0, DRF 3.15.1, django-filter 21.1, taggit 2.1.0, modelcluster 5.3, treebeard 4.7.1, debug-toolbar 3.8.1 |
+| 운영 의존성 | elasticsearch 5.5.3, boto3 1.9.189, botocore 1.12, psycopg2 2.x, uwsgi 2.0, whitenoise 5.0, django-storages 1.8, google-cloud-storage 1.20, dj-database-url 0.4.1 |
+| DB | 기본 SQLite(`bakerydemodb`, git 제외), 운영은 `DATABASE_URL`(Postgres) |
+| 검색 | 기본 `wagtail.search.backends.database`, 운영은 Elasticsearch 선택 |
+| 화면 | 서버 렌더링 템플릿, Bootstrap 3.3.7 + jQuery 1.12.4 + html5shiv + respond.js (`static/js`에 직접 포함) |
+| 아이콘 | Bootstrap Glyphicons + Font Awesome 4 (`wagtailfontawesome`), 관리자 메뉴는 `fa-*` |
+| 다국어 | `WAGTAIL_I18N_ENABLED`, 언어 en/de/ar, `simple_translation` |
+| 데모 데이터 | `base/fixtures/bakerydemo.json`(페이지 31, 이미지 37 등)과 `base/fixtures/media/`, 명령은 `load_initial_data` |
+| 테스트 | **0개** |
+
+### 페이지 트리 (fixture 기준)
+
+```
+/ (root)
+└─ /home/                HomePage
+   ├─ /home/about/       StandardPage
+   ├─ /home/blog/        BlogIndexPage (RoutablePage) → BlogPage ×6
+   ├─ /home/breads/      BreadsIndexPage → BreadPage ×11
+   ├─ /home/locations/   LocationsIndexPage → LocationPage ×6
+   ├─ /home/gallery/     GalleryPage
+   └─ /home/contact-us/  FormPage (이메일 폼)
+```
+
+---
+
+## 2. 반드시 유지할 기능 (회귀 체크리스트)
+
+범위는 사용자가 보는 화면과 외부 연동 API이며, 관리자 편집 기능은 3절에 따로 적었다.
+각 항목은 **기준점(업그레이드 전)에서 캡처한 결과와 업그레이드 후 결과를 비교**해 확인한다.
+
+### 2.1 공통 레이아웃 (모든 페이지)
+- [ ] 상단 메뉴(`top_menu`, `top_menu_children`): `show_in_menus` 페이지와 드롭다운 하위 메뉴, 현재 페이지 active 표시
+- [ ] 브레드크럼(`breadcrumbs`, `fa-home` 아이콘)
+- [ ] 푸터: FooterText 스니펫 본문, 소셜 아이콘(`fa-stack`, `fa-twitter`, `fa-github`, `fa-link`)
+- [ ] 헤더 검색창(`search_box.html`)에서 `/search/?q=`로 이동
+- [ ] 히어로/인덱스 헤더 이미지(`header-hero.html`, `header-index.html`)
+- [ ] 웹폰트(Alegreya, Lato, Lora, Open Sans)와 Glyphicons 로딩
+- [ ] Bootstrap 반응형 레이아웃(모바일 햄버거 메뉴 토글은 JS 동작)
+- [ ] 메시지 표시(`includes/messages.html`), 예: 없는 태그 안내
+- [ ] 404/500 템플릿(DEBUG일 때 `/test404/`, `/test500/`도 확인), `favicon.ico` 리다이렉트(DEBUG)
+
+### 2.2 홈 `/`
+- [ ] 히어로 이미지, 히어로 텍스트, CTA 링크
+- [ ] StreamField 본문
+- [ ] 프로모 영역(이미지, 제목, 리치텍스트)
+- [ ] 추천 섹션 1·2·3: 지정된 인덱스 페이지의 자식 항목 카드
+
+### 2.3 일반 페이지 `/about/`
+- [ ] 소개, 이미지, StreamField 본문
+
+### 2.4 블로그 `/blog/`
+- [ ] 목록: live BlogPage를 `date_published` 내림차순으로
+- [ ] 태그 목록(`get_child_tags`, 중복 없이 정렬)
+- [ ] **RoutablePage 경로** `/blog/tags/` (전체), `/blog/tags/<slug>/` (태그 필터)
+- [ ] 없는 태그면 INFO 메시지를 띄우고 `/blog/`로 리다이렉트
+- [ ] 미리보기(`serve_preview`) 동작
+- [ ] 상세 `/blog/<slug>/`: 제목, 부제, 소개, 이미지, StreamField, 작성자(People 이미지와 이름), 게시일, 태그 링크
+
+### 2.5 빵 `/breads/`
+- [ ] 목록: live BreadPage를 `first_published_at` 내림차순, **12개씩 페이지네이션**, `?page=` 잘못된 값이면 1페이지, 범위 초과면 마지막 페이지
+- [ ] 상세 `/breads/<slug>/`: 소개, 이미지, 본문, 원산지(Country), 종류(BreadType), 재료(BreadIngredient 다대다)
+
+### 2.6 지점 `/locations/`
+- [ ] 목록: live LocationPage를 제목순
+- [ ] 상세 `/locations/<slug>/`: 주소, 본문, 요일별 영업시간(OperatingHours, 휴무 표시)
+- [ ] **영업 중 여부** `is_open()` (서버 로컬 시각 기준, timezone naive 동작을 그대로 유지)
+- [ ] **Google Maps 연동**: `lat_long`("위도,경도")을 분리해 지도 렌더링, `maps.googleapis.com/maps/api/js?key=…&callback=initMap`
+- [ ] `lat_long` 형식 검증(`RegexValidator`, `invalid_lat_long`)
+
+### 2.7 갤러리 `/gallery/`
+- [ ] 선택한 Collection의 이미지 그리드(`gallery` 태그)
+
+### 2.8 문의 폼 `/contact-us/`
+- [ ] 관리자가 정의한 FormField 5개가 렌더링되고 CSRF 토큰 포함
+- [ ] 제출 시 FormSubmission 저장, 이메일 발송(to/from/subject), 감사 페이지(`form_page_landing.html`, `thank_you_text`)
+- [ ] 필수값 누락 시 에러 표시
+
+### 2.9 검색 `/search/?q=&page=`
+- [ ] DB 백엔드에서는 BlogPage, BreadPage, LocationPage만 검색(현재 하드코딩 동작)
+- [ ] Elasticsearch 백엔드에서는 전체 live Page 검색
+- [ ] 검색어 hit 기록(`Query.get(q).add_hit()`), 이 데이터는 검색 프로모션과 통계에 쓰인다
+- [ ] 10개씩 페이지네이션, `q`가 없으면 빈 결과
+
+### 2.10 이미지·문서·미디어
+- [ ] 이미지 렌디션 URL과 크기(`{% image … fill-… %}` 등 필터 스펙 그대로)
+- [ ] `/documents/<id>/<filename>` 문서 다운로드
+- [ ] `/media/` 서빙(DEBUG일 때는 Django, 운영은 uwsgi `--static-map` 또는 S3/GCS)
+- [ ] `/static/` (whitenoise와 `collectstatic`)
+
+### 2.11 다국어
+- [ ] en/de/ar 로케일 페이지 URL, `simple_translation`으로 만든 번역 페이지, ar의 RTL 표시
+
+### 2.12 외부 연동 API (응답 형태를 그대로 유지)
+- [ ] `GET /api/v2/pages/`: 목록, `?type=`, `?fields=`, `?child_of=`, `?search=`, `?limit=/offset=`, `?locale=`
+- [ ] `GET /api/v2/pages/<id>/`: 상세(`meta`: type, detail_url, html_url, slug, first_published_at, locale 등)
+- [ ] `GET /api/v2/pages/find/?html_path=`
+- [ ] `GET /api/v2/images/`, `/api/v2/images/<id>/`
+- [ ] `GET /api/v2/documents/`, `/api/v2/documents/<id>/`
+- [ ] 라우터 네임스페이스 `wagtailapi`와 URL 경로 `/api/v2/`
+- [ ] `GET /sitemap.xml`: 모든 live 페이지의 `loc`과 `lastmod`
+- [ ] (나가는 연동) Google Maps JS API, oEmbed(EmbedBlock, 예: YouTube), SMTP(폼 이메일), Elasticsearch, S3/GCS(운영)
+
+> 모델에 `api_fields`가 없으므로 API 응답에는 기본 필드와 `meta`만 나온다. 상위 버전에서 `meta`에 새 키가 **추가**되는 것은 허용하고, 기존 키의 **삭제·이름 변경·값 변경**은 회귀로 본다. 허용한 차이는 커밋 메시지에 기록한다.
+
+---
+
+## 3. 문제 리스트
+
+### 3.1 보안 (알려진 취약점, 지원 종료)
+
+| # | 항목 | 내용 |
+|---|---|---|
+| S1 | Django 4.0.10 | 2023-04에 EOL됐다. 그 뒤 나온 SQL injection, DoS, 경로 처리 관련 보안 패치를 받지 못한다 |
+| S2 | Wagtail 2.16.3 | LTS 지원이 끝났다. 이후 관리자 XSS와 권한 우회 관련 보안 릴리스를 받지 못한다 |
+| S3 | Python 3.10 | 2026-10에 EOL됐다 |
+| S4 | Pillow 9.5.0 | 이미지 파싱 취약점이 남아 있다(예: CVE-2023-44271 DoS, CVE-2023-50447 임의 코드 실행, 번들 libwebp CVE-2023-4863). 업로드 이미지를 처리하므로 위험이 직접적이다 |
+| S5 | jQuery 1.12.4 | CVE-2015-9251, CVE-2019-11358, CVE-2020-11022/11023 (XSS, prototype pollution) |
+| S6 | Bootstrap 3.3.7 JS | CVE-2018-14040/14041/14042, CVE-2019-8331 (data 속성 XSS) |
+| S7 | 운영 의존성 | boto3 1.9, botocore 1.12, elasticsearch 5.5.3, google-cloud-storage 1.20, django-storages 1.8, dj-database-url 0.4.1이 오래되어 업스트림 지원이 끝났다 |
+| S8 | 하드코딩 시크릿 | `settings/base.py`에 `SECRET_KEY`와 `GOOGLE_MAP_API_KEY`가 있다(공개 원본 값). 레포를 public으로 바꾸거나 운영에 쓰면 키를 폐기하고 환경변수로 옮겨야 한다 |
+| S9 | 위험한 기본값 | `base.py`는 `DEBUG=True`, `dev.py`는 `ALLOWED_HOSTS=['*']`, `production.py`는 `DJANGO_ALLOWED_HOSTS`의 기본값이 `'*'`이고 `SECRET_KEY`가 없으면 휘발성 키를 생성한다(재시작마다 세션 무효화) |
+| S10 | debug_toolbar | `urls.py`가 DEBUG와 상관없이 `debug_toolbar`를 import하고 `__debug__/`를 항상 등록한다. 운영에서도 경로가 노출된다 |
+| S11 | 폼 | 문의 폼에 스팸 방지(rate limit, captcha)가 없다. 현재 동작이므로 유지하되 기록해 둔다 |
+
+### 3.2 묶인 의존성 (업그레이드를 막는 코드)
+
+| # | 위치 | 문제 | 대상 버전에서 |
+|---|---|---|---|
+| D1 | 버전 핀 | `Django<4.1`, `wagtail<2.17`, `wagtailfontawesome<1.2`이 서로를 막고 있다 | 한 단계씩 올려야 한다: Wagtail 2.16 → 4.1 LTS → 5.2 LTS → 6.x → 7.x → 8.1 |
+| D2 | `wagtail.core.*` import (urls, models, search views) | 5.0에서 제거됐다 | `wagtail.models`, `wagtail.fields`, `wagtail.urls`로 옮긴다 |
+| D3 | `StreamFieldPanel`, `wagtail.admin.edit_handlers` | 3.0/4.0에서 제거됐다 | `wagtail.admin.panels.FieldPanel`로 바꾼다 |
+| D4 | `StreamField(...)` | 4.x에서 `use_json_field`가 필요했고 이후 JSONField가 기본이 됐다 | **데이터 마이그레이션이 생긴다. 본문 데이터가 그대로인지 반드시 검증한다** |
+| D5 | `wagtail.contrib.modeladmin` (`wagtail_hooks.py`) | 6.0에서 코어에서 제거됐다 | Snippets `SnippetViewSet`/`SnippetViewSetGroup`으로 옮기거나 외부 패키지 `wagtail-modeladmin`을 쓴다 |
+| D6 | `wagtail.search.models.Query` | 5.0에서 제거됐다 | `wagtail.contrib.search_promotions.models.Query`로 옮기고 app을 추가한다. 기존 hit 데이터를 이전해야 한다 |
+| D7 | `wagtailfontawesome`, `menu_icon='fa-*'` | 새 Wagtail 관리자(SVG 아이콘)와 맞지 않는다 | Wagtail 내장 아이콘이나 SVG 등록으로 바꾼다. 사이트 화면의 FA는 별도로 처리한다 |
+| D8 | Elasticsearch 5 백엔드 | Wagtail이 ES5와 6 지원을 제거했다 | ES7 이상이나 OpenSearch로 옮기고 `elasticsearch` 클라이언트를 함께 올린다 |
+| D9 | `simple_translation`, `locales` | 경로와 설정 변화가 있다 | 버전별 업그레이드 노트를 확인한다 |
+| D10 | `BASE_DIR`의 `os.path`, `USE_L10N` 등 | Django 5와 6에서 제거·변경된 설정이 있다 | 설정을 정리한다(`STORAGES` dict로 이전 등) |
+| D11 | `index.Indexed`, `search_fields` | 검색 인덱스 재생성이 필요하다 | `update_index`를 다시 돌리고 검색 결과를 비교한다 |
+| D12 | `elasticsearch`, `uwsgi`, `psycopg2` | Python 3.12 휠과 호환성을 확인해야 한다 | psycopg 3, uwsgi 최신 또는 gunicorn으로 간다. 동작은 동일하게 유지한다 |
+| D13 | 핀과 락 파일 | 범위 핀과 `==` 핀이 섞여 있고 lock 파일이 없다 | uv로 lock을 만들어 재현 가능하게 한다 |
+
+### 3.3 지원 끝난 프런트
+
+| # | 항목 | 내용 |
+|---|---|---|
+| F1 | Bootstrap 3.3.7 | 2019년에 EOL됐다. 템플릿 마크업이 BS3 클래스(`navbar`, `col-xs-*` 등)에 묶여 있다 |
+| F2 | jQuery 1.12.4 | Bootstrap 3 JS가 의존한다. 메뉴 토글이 여기에 걸려 있다 |
+| F3 | html5shiv, respond.js | IE8 폴리필이다. 의미가 없으니 제거 후보다 |
+| F4 | 아이콘 | Glyphicons(BS3 전용)와 Font Awesome 4가 섞여 있다. `fa-twitter`는 브랜드가 바뀌었다 |
+| F5 | 자산 관리 | 벤더 파일을 손으로 넣었고 npm이나 버전 표기가 없다 |
+| F6 | 범위 결정 | 이번 목표는 **화면을 그대로** 두는 것이다. 프런트는 보안 패치 버전으로 교체하는 데 그치고, BS5 마크업 전환은 별도 단계로 분리한다 |
+
+### 3.4 테스트 0개
+- 단위, 통합, E2E 테스트가 하나도 없다. 회귀를 판단할 근거가 없으므로 **업그레이드 전에 기준점 테스트부터** 만든다.
+- CI도 없다. `.travis.yml`은 Travis Docker push 전용이고 사실상 죽은 설정이다.
+
+### 3.5 기타 (최적의 프로젝트를 위해)
+
+| # | 항목 | 내용 |
+|---|---|---|
+| E1 | `is_open()` | `datetime.now()`를 써서 timezone naive다. `USE_TZ`, 서버 TZ에 따라 결과가 달라진다. 동작은 유지하되 테스트에서 시각을 고정한다 |
+| E2 | `lat_long` 파싱 | `split(",")` 결과를 strip하지 않아 공백이 있으면 깨질 수 있다. 현재 동작을 유지한다 |
+| E3 | 검색 | DB 백엔드에서 모델을 하드코딩해 결과가 백엔드에 따라 다르다 |
+| E4 | `BreadsIndexPage.paginate` | 모델 안에 페이지네이션 로직이 중복되어 있다(검색 뷰와 같은 코드) |
+| E5 | 배포 파일 | Vagrant, Travis, Gitpod, Heroku `app.json`, `runtime.txt`, Dockerfile이 각각 다른 Python 버전과 방식을 가정한다. Python 3.12로 통일해야 한다 |
+| E6 | 린트와 포맷 | `setup.cfg`의 flake8 설정뿐이다. ruff 도입 후보 |
+| E7 | 문서 | `readme.md`가 Python 3.9와 virtualenv 기준이다 |
+| E8 | 관측성 | 로깅 설정이 없다 |
+
+---
+
+## 4. 달성 조건 (Definition of Done)
+
+| # | 조건 | 검증 방법 |
+|---|---|---|
+| 1 | **Wagtail 8.1 · Django 6 · Python 3.12로 돈다** | `.venv`가 Python 3.12이고, `python -c "import django, wagtail; print(django.VERSION, wagtail.__version__)"`, `manage.py check --deploy`(production 설정), `makemigrations --check`, `migrate`가 모두 성공한다. `runserver`로 실제 기동을 확인한다 |
+| 2 | **유저가 쓰는 기능이 그대로다** | 2.1–2.11 체크리스트 전 항목을 통과한다. 페이지별 HTTP 상태와 핵심 텍스트·링크를 비교하는 자동 테스트와, 주요 화면 스크린샷 비교를 함께 쓴다 |
+| 3 | **외부 연동 API 응답과 DB 데이터가 그대로다** | 기준점에서 저장한 `/api/v2/*`, `/sitemap.xml` 응답 JSON/XML 스냅샷과 비교한다(허용 차이는 2.12 규칙대로 기록). `dumpdata`(앱 모델, StreamField 본문, 폼 제출, 검색 hit)를 정규화해 전후가 동일함을 보인다 |
+| 4 | **기준점과 올린 결과가 커밋되어 있다** | ① 기준점 커밋: 레거시 상태에 회귀 테스트와 스냅샷을 추가하고 통과시킨 커밋. ② 업그레이드 커밋: 같은 테스트가 수정 없이 통과하는 커밋. 둘 다 `origin`에 push한다 |
+
+---
+
+## 5. 작업 규칙
+
+1. **기준점 먼저**: 레거시 환경(Python 3.10, Django 4.0, Wagtail 2.16)에서 `load_initial_data`로 데이터를 넣고 회귀 테스트와 스냅샷을 만든다. 전부 통과하면 커밋한다.
+2. **한 단계씩**: Wagtail LTS 경로를 따라 한 단계 올릴 때마다 `migrate`와 테스트를 통과시키고 커밋한다. 단계를 건너뛰지 않는다.
+3. **테스트는 고치지 않는다**: 업그레이드 중 기준점 테스트를 수정해야 한다면, 그건 동작이 바뀌었다는 뜻이다. 이유를 커밋 메시지에 남기고 사용자 확인을 받는다.
+4. **동작 변경 금지**: 3.5의 E 항목은 기록만 한다. 고치려면 별도 작업으로 분리한다.
+5. **비밀 값**: 새로운 시크릿을 코드에 넣지 않는다. push 전에 보안 점검을 한다.
+6. **도구**: 패키지는 `uv pip`나 `uv lock`으로 관리한다(`.venv`에 pip 없음). 셸은 Windows PowerShell 또는 Git Bash를 쓴다.
