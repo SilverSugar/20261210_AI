@@ -9,10 +9,14 @@ from tests.support.web import assert_ok, assert_shows, visit
 
 @pytest.mark.feature('SEARCH-01')
 @cases(
+    # Wagtail 4.1 에서 바뀐 기대값(사용자 승인, agents.md E14): 레거시는 id 가 같은 이미지(39 "Rye Bread")의
+    # 인덱스를 빵 페이지(39 Bagel)에 잘못 붙여 Bagel 을 돌려줬다. 본문에 'bread' 가 없는 Bagel 은 결과에서 빠진다.
     Case('SEARCH-01-normal-bread', 'normal', given={'q': 'bread'},
-         expect={'links': ['/breads/bagel/', '/breads/black-bread/', '/blog/bread-circuses/', '/blog/icelandic-baking/',
+         expect={'links': ['/breads/black-bread/', '/blog/bread-circuses/', '/blog/icelandic-baking/',
                            '/blog/joy-baking-soda/', '/blog/sliced-bread/'],
-                 'labels': ['Bread Bagel', 'Bread Black bread', 'Blog post: Bread and Circuses']}),
+                 'labels': ['Bread Black bread', 'Blog post: Bread and Circuses']}),
+    Case('SEARCH-01-boundary-image-title-not-leaking', 'boundary', given={'q': 'rye'},
+         expect={'links': ['/blog/icelandic-baking/', '/blog/sliced-bread/'], 'labels': []}),
     Case('SEARCH-01-normal-yeast', 'normal', given={'q': 'yeast'},
          expect={'links': ['/blog/wild-yeast/'], 'labels': ['Blog post: Tracking Wild Yeast']}),
     Case('SEARCH-01-normal-iceland', 'normal', given={'q': 'iceland'},

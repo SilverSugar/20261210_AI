@@ -191,6 +191,8 @@
 | E11 | 문의 폼 오류 표시 | 템플릿이 제목(`subject`) 오류 문구만 보여 준다. 이메일 형식이나 빈 본문 오류는 폼만 다시 보이고 문구가 없다(`FORM-03`) |
 | E12 | 미사용 템플릿 | `search/search_box.html`(파라미터 이름이 `query`라 뷰의 `q`와 다르다), `tags/sidebar_menu.html`, `tags/table_of_contents_menu.html`을 어디서도 쓰지 않는다(`features.json` inert) |
 | E13 | 검색 결과 | DB 백엔드에서는 About 등 일반 페이지가 검색되지 않는다(`SEARCH-01-boundary-about-page-not-searched`) |
+| E14 | 검색 오탐(**Wagtail 4.1에서 해소, 사용자 승인**) | 레거시 검색은 id가 같은 다른 타입 객체의 인덱스를 섞었다(이미지 39 "Rye Bread" → 빵 39 Bagel). 그래서 `bread`·`rye` 검색에 Bagel이 나왔다. 4.1부터 나오지 않으며, 기대값을 바꾸고 `SEARCH-01-boundary-image-title-not-leaking`으로 지킨다 |
+| E15 | fixture의 폼 제출 데이터 | `bakerydemo.json`의 `form_data`가 JSON 문자열이다. Wagtail 3.0+의 JSON 컬럼에 새로 적재하면 문자열 그대로 들어간다(기존 DB를 migrate하면 객체로 바뀐다). 관리자 폼 제출 목록에서 문제가 될 수 있다(관리자 화면은 범위 밖, 기록만 한다) |
 
 ---
 
@@ -233,3 +235,29 @@
 | Parameterized | `tests/support/cases.py` | `Case(id, kind=normal·boundary·error, given, expect)` |
 | 영향 분석 | `tools/impact.py` | Git Diff → 정적 의존 그래프 → 기능 → 테스트. 불명확하면 전체를 돌린다 |
 | 하네스 | `tests/harness/` | 공통 기준 위반과 매핑 누락을 잡는다 |
+
+---
+
+## 7. 업그레이드 진행
+
+공식 가이드(docs.wagtail.org `releases/upgrading`)대로 **기능 릴리스를 하나씩** 올린다. 단계마다 다음을 확인하고 커밋한다.
+- 회귀 테스트 전체 통과
+- `makemigrations --check`
+- `tools/db_snapshot.py check tests/snapshots/db/workdb-legacy.json` 일치
+- Wagtail 폐기 경고(`python -Wa -m pytest`)
+
+| 단계 | Python | Django | Wagtail | 상태 | 주요 변경 |
+|---|---|---|---|---|---|
+| 기준점 | 3.10 | 4.0.10 | 2.16.3 | 완료(`main`) | 회귀 테스트 178개 |
+| 1 | 3.10 | 4.0.10 | 3.0.3 | 완료 | `wagtail.core`→`wagtail`, `edit_handlers`→`panels`, `FieldPanel` 통일, StreamField `use_json_field`, `WAGTAILADMIN_BASE_URL`, wagtailfontawesome 1.2.1 + setuptools 고정 |
+| 2 | 3.10 | 4.0.10 | 4.0.4 | 완료 | 코드 변경 없음 |
+| 3 | 3.10 | 4.0.10 | 4.1.9 LTS | 완료 | 검색 오탐 해소(E14, 테스트 기대값 변경 승인) |
+| 다음 | | | 5.0 → 5.1 → 5.2 LTS … → 8.1 | 예정 | Django 4.2, Python 3.12, `Query` 이전(D6), modeladmin(D5), wagtailfontawesome 제거(D7) |
+
+**작업 환경**: `.venv`는 레거시 기준점(`main`)용으로 그대로 두고, 업그레이드는 `.venv-upgrade`(git 제외)에서 한다. 업그레이드 브랜치에서는 레거시 `.venv`로 서버를 띄울 수 없다(import 경로가 바뀜). 레거시 서버가 필요하면 `main`을 체크아웃한다.
+
+**작업본 DB에 적용하는 절차**(사본으로 먼저 `check`):
+1. DB 백업
+2. `manage.py migrate`
+3. `manage.py rebuild_references_index` (Wagtail 4.1 필수: 이미지·문서 사용처 집계)
+4. `manage.py update_index`(검색 인덱스)

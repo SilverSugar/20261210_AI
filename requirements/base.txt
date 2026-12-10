@@ -1,6 +1,6 @@
 Django>=4.0,<4.1
 django-dotenv==1.4.1
-wagtail>=4.0,<4.1
+wagtail>=4.1,<4.2
 wagtailfontawesome>=1.2.1,<1.3
 django-debug-toolbar>=3.2,<4
 # wagtailfontawesome 가 pkg_resources 를 쓴다(레거시 환경과 같은 판). wagtailfontawesome 를 걷어낼 때(agents.md D7) 함께 지운다.
