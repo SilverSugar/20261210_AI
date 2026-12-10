@@ -1,0 +1,125 @@
+{
+ "count": 30,
+ "urls": [
+  {
+   "lastmod": "2019-03-29",
+   "loc": "http://127.0.0.1:8000/"
+  },
+  {
+   "lastmod": "2019-03-22",
+   "loc": "http://127.0.0.1:8000/breads/"
+  },
+  {
+   "lastmod": "2019-02-25",
+   "loc": "http://127.0.0.1:8000/breads/anadama-bread/"
+  },
+  {
+   "lastmod": "2019-02-23",
+   "loc": "http://127.0.0.1:8000/breads/anpan/"
+  },
+  {
+   "lastmod": "2019-02-23",
+   "loc": "http://127.0.0.1:8000/breads/appam-hoppers/"
+  },
+  {
+   "lastmod": "2019-02-23",
+   "loc": "http://127.0.0.1:8000/breads/arepa/"
+  },
+  {
+   "lastmod": "2019-02-23",
+   "loc": "http://127.0.0.1:8000/breads/bagel/"
+  },
+  {
+   "lastmod": "2019-02-23",
+   "loc": "http://127.0.0.1:8000/breads/baguette-french-stick-french-bread/"
+  },
+  {
+   "lastmod": "2019-02-23",
+   "loc": "http://127.0.0.1:8000/breads/bammy/"
+  },
+  {
+   "lastmod": "2019-02-23",
+   "loc": "http://127.0.0.1:8000/breads/bazin/"
+  },
+  {
+   "lastmod": "2019-02-23",
+   "loc": "http://127.0.0.1:8000/breads/bhakri/"
+  },
+  {
+   "lastmod": "2019-02-23",
+   "loc": "http://127.0.0.1:8000/breads/black-bread/"
+  },
+  {
+   "lastmod": "2019-02-23",
+   "loc": "http://127.0.0.1:8000/breads/bolani/"
+  },
+  {
+   "lastmod": "2019-03-06",
+   "loc": "http://127.0.0.1:8000/locations/"
+  },
+  {
+   "lastmod": "2019-03-29",
+   "loc": "http://127.0.0.1:8000/locations/new-york/"
+  },
+  {
+   "lastmod": "2019-03-29",
+   "loc": "http://127.0.0.1:8000/locations/reykjavik/"
+  },
+  {
+   "lastmod": "2019-03-29",
+   "loc": "http://127.0.0.1:8000/locations/london/"
+  },
+  {
+   "lastmod": "2019-03-29",
+   "loc": "http://127.0.0.1:8000/locations/wellington/"
+  },
+  {
+   "lastmod": "2019-03-29",
+   "loc": "http://127.0.0.1:8000/locations/hofn/"
+  },
+  {
+   "lastmod": "2019-03-29",
+   "loc": "http://127.0.0.1:8000/locations/akranes/"
+  },
+  {
+   "lastmod": "2019-04-23",
+   "loc": "http://127.0.0.1:8000/blog/"
+  },
+  {
+   "lastmod": "2019-04-01",
+   "loc": "http://127.0.0.1:8000/blog/wild-yeast/"
+  },
+  {
+   "lastmod": "2019-03-29",
+   "loc": "http://127.0.0.1:8000/blog/bread-circuses/"
+  },
+  {
+   "lastmod": "2019-03-29",
+   "loc": "http://127.0.0.1:8000/blog/icelandic-baking/"
+  },
+  {
+   "lastmod": "2019-03-29",
+   "loc": "http://127.0.0.1:8000/blog/joy-baking-soda/"
+  },
+  {
+   "lastmod": "2019-04-01",
+   "loc": "http://127.0.0.1:8000/blog/sliced-bread/"
+  },
+  {
+   "lastmod": "2019-04-23",
+   "loc": "http://127.0.0.1:8000/blog/desserts-benefits/"
+  },
+  {
+   "lastmod": "2019-02-22",
+   "loc": "http://127.0.0.1:8000/gallery/"
+  },
+  {
+   "lastmod": "2019-02-15",
+   "loc": "http://127.0.0.1:8000/contact-us/"
+  },
+  {
+   "lastmod": "2019-03-17",
+   "loc": "http://127.0.0.1:8000/about/"
+  }
+ ]
+}

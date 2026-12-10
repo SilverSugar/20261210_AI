@@ -1,0 +1,83 @@
+{
+ "body": {
+  "items": [
+   {
+    "id": 62,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/62/",
+     "first_published_at": "2019-02-10T16:26:58.040000Z",
+     "html_url": "http://127.0.0.1:8000/blog/wild-yeast/",
+     "locale": "en",
+     "slug": "wild-yeast",
+     "type": "blog.BlogPage"
+    },
+    "title": "Tracking Wild Yeast"
+   },
+   {
+    "id": 68,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/68/",
+     "first_published_at": "2019-02-15T07:42:52.978000Z",
+     "html_url": "http://127.0.0.1:8000/blog/bread-circuses/",
+     "locale": "en",
+     "slug": "bread-circuses",
+     "type": "blog.BlogPage"
+    },
+    "title": "Bread and Circuses"
+   },
+   {
+    "id": 72,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/72/",
+     "first_published_at": "2019-02-21T08:07:11.832000Z",
+     "html_url": "http://127.0.0.1:8000/blog/icelandic-baking/",
+     "locale": "en",
+     "slug": "icelandic-baking",
+     "type": "blog.BlogPage"
+    },
+    "title": "The Great Icelandic Baking Show"
+   },
+   {
+    "id": 73,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/73/",
+     "first_published_at": "2019-02-21T08:12:04.176000Z",
+     "html_url": "http://127.0.0.1:8000/blog/joy-baking-soda/",
+     "locale": "en",
+     "slug": "joy-baking-soda",
+     "type": "blog.BlogPage"
+    },
+    "title": "The Joy of (Baking) Soda"
+   },
+   {
+    "id": 74,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/74/",
+     "first_published_at": "2019-02-21T08:17:21.604000Z",
+     "html_url": "http://127.0.0.1:8000/blog/sliced-bread/",
+     "locale": "en",
+     "slug": "sliced-bread",
+     "type": "blog.BlogPage"
+    },
+    "title": "The Greatest Thing Since Sliced Bread"
+   },
+   {
+    "id": 77,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/77/",
+     "first_published_at": "2019-03-22T06:31:05.324000Z",
+     "html_url": "http://127.0.0.1:8000/blog/desserts-benefits/",
+     "locale": "en",
+     "slug": "desserts-benefits",
+     "type": "blog.BlogPage"
+    },
+    "title": "Desserts with Benefits"
+   }
+  ],
+  "meta": {
+   "total_count": 6
+  }
+ },
+ "location": null,
+ "status": 200
+}

@@ -1,0 +1,251 @@
+{
+ "body": {
+  "items": [
+   {
+    "id": 60,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/60/",
+     "first_published_at": "2019-02-10T16:24:31.388000Z",
+     "html_url": "http://127.0.0.1:8000/",
+     "locale": "en",
+     "slug": "home",
+     "type": "base.HomePage"
+    },
+    "title": "Welcome to the Wagtail Bakery!"
+   },
+   {
+    "id": 3,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/3/",
+     "first_published_at": "2019-02-10T11:34:11.560000Z",
+     "html_url": "http://127.0.0.1:8000/breads/",
+     "locale": "en",
+     "slug": "breads",
+     "type": "breads.BreadsIndexPage"
+    },
+    "title": "Breads"
+   },
+   {
+    "id": 34,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/34/",
+     "first_published_at": "2019-02-10T13:00:21.882000Z",
+     "html_url": "http://127.0.0.1:8000/breads/anadama-bread/",
+     "locale": "en",
+     "slug": "anadama-bread",
+     "type": "breads.BreadPage"
+    },
+    "title": "Anadama"
+   },
+   {
+    "id": 35,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/35/",
+     "first_published_at": "2019-02-10T13:00:21.931000Z",
+     "html_url": "http://127.0.0.1:8000/breads/anpan/",
+     "locale": "en",
+     "slug": "anpan",
+     "type": "breads.BreadPage"
+    },
+    "title": "Anpan"
+   },
+   {
+    "id": 36,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/36/",
+     "first_published_at": "2019-02-10T13:00:21.980000Z",
+     "html_url": "http://127.0.0.1:8000/breads/appam-hoppers/",
+     "locale": "en",
+     "slug": "appam-hoppers",
+     "type": "breads.BreadPage"
+    },
+    "title": "Appam"
+   },
+   {
+    "id": 37,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/37/",
+     "first_published_at": "2019-02-10T13:00:22.029000Z",
+     "html_url": "http://127.0.0.1:8000/breads/arepa/",
+     "locale": "en",
+     "slug": "arepa",
+     "type": "breads.BreadPage"
+    },
+    "title": "Arepa"
+   },
+   {
+    "id": 39,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/39/",
+     "first_published_at": "2019-02-10T13:00:22.127000Z",
+     "html_url": "http://127.0.0.1:8000/breads/bagel/",
+     "locale": "en",
+     "slug": "bagel",
+     "type": "breads.BreadPage"
+    },
+    "title": "Bagel"
+   },
+   {
+    "id": 40,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/40/",
+     "first_published_at": "2019-02-10T13:00:22.180000Z",
+     "html_url": "http://127.0.0.1:8000/breads/baguette-french-stick-french-bread/",
+     "locale": "en",
+     "slug": "baguette-french-stick-french-bread",
+     "type": "breads.BreadPage"
+    },
+    "title": "Baguette"
+   },
+   {
+    "id": 42,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/42/",
+     "first_published_at": "2019-02-10T13:00:22.274000Z",
+     "html_url": "http://127.0.0.1:8000/breads/bammy/",
+     "locale": "en",
+     "slug": "bammy",
+     "type": "breads.BreadPage"
+    },
+    "title": "Bammy"
+   },
+   {
+    "id": 49,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/49/",
+     "first_published_at": "2019-02-10T13:00:22.655000Z",
+     "html_url": "http://127.0.0.1:8000/breads/bazin/",
+     "locale": "en",
+     "slug": "bazin",
+     "type": "breads.BreadPage"
+    },
+    "title": "Bazin"
+   },
+   {
+    "id": 53,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/53/",
+     "first_published_at": "2019-02-10T13:00:22.866000Z",
+     "html_url": "http://127.0.0.1:8000/breads/bhakri/",
+     "locale": "en",
+     "slug": "bhakri",
+     "type": "breads.BreadPage"
+    },
+    "title": "Bhakri"
+   },
+   {
+    "id": 57,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/57/",
+     "first_published_at": "2019-02-10T13:00:23.065000Z",
+     "html_url": "http://127.0.0.1:8000/breads/black-bread/",
+     "locale": "en",
+     "slug": "black-bread",
+     "type": "breads.BreadPage"
+    },
+    "title": "Black bread"
+   },
+   {
+    "id": 59,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/59/",
+     "first_published_at": "2019-02-10T13:00:23.169000Z",
+     "html_url": "http://127.0.0.1:8000/breads/bolani/",
+     "locale": "en",
+     "slug": "bolani",
+     "type": "breads.BreadPage"
+    },
+    "title": "Bolani"
+   },
+   {
+    "id": 63,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/63/",
+     "first_published_at": "2019-02-10T16:39:04.527000Z",
+     "html_url": "http://127.0.0.1:8000/locations/",
+     "locale": "en",
+     "slug": "locations",
+     "type": "locations.LocationsIndexPage"
+    },
+    "title": "Locations"
+   },
+   {
+    "id": 64,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/64/",
+     "first_published_at": "2019-02-10T16:39:55.909000Z",
+     "html_url": "http://127.0.0.1:8000/locations/new-york/",
+     "locale": "en",
+     "slug": "new-york",
+     "type": "locations.LocationPage"
+    },
+    "title": "Hof"
+   },
+   {
+    "id": 65,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/65/",
+     "first_published_at": "2019-02-11T23:10:22.386000Z",
+     "html_url": "http://127.0.0.1:8000/locations/reykjavik/",
+     "locale": "en",
+     "slug": "reykjavik",
+     "type": "locations.LocationPage"
+    },
+    "title": "Reykjavik"
+   },
+   {
+    "id": 66,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/66/",
+     "first_published_at": "2019-02-11T23:13:20.488000Z",
+     "html_url": "http://127.0.0.1:8000/locations/london/",
+     "locale": "en",
+     "slug": "london",
+     "type": "locations.LocationPage"
+    },
+    "title": "Vik"
+   },
+   {
+    "id": 67,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/67/",
+     "first_published_at": "2019-02-11T23:15:58.149000Z",
+     "html_url": "http://127.0.0.1:8000/locations/wellington/",
+     "locale": "en",
+     "slug": "wellington",
+     "type": "locations.LocationPage"
+    },
+    "title": "Selfoss"
+   },
+   {
+    "id": 78,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/78/",
+     "first_published_at": "2019-02-11T23:10:22.386000Z",
+     "html_url": "http://127.0.0.1:8000/locations/hofn/",
+     "locale": "en",
+     "slug": "hofn",
+     "type": "locations.LocationPage"
+    },
+    "title": "Höfn"
+   },
+   {
+    "id": 79,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/79/",
+     "first_published_at": "2019-02-11T23:10:22.386000Z",
+     "html_url": "http://127.0.0.1:8000/locations/akranes/",
+     "locale": "en",
+     "slug": "akranes",
+     "type": "locations.LocationPage"
+    },
+    "title": "Akranes"
+   }
+  ],
+  "meta": {
+   "total_count": 30
+  }
+ },
+ "location": null,
+ "status": 200
+}

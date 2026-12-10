@@ -1,0 +1,83 @@
+{
+ "body": {
+  "items": [
+   {
+    "id": 79,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/79/",
+     "first_published_at": "2019-02-11T23:10:22.386000Z",
+     "html_url": "http://127.0.0.1:8000/locations/akranes/",
+     "locale": "en",
+     "slug": "akranes",
+     "type": "locations.LocationPage"
+    },
+    "title": "Akranes"
+   },
+   {
+    "id": 64,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/64/",
+     "first_published_at": "2019-02-10T16:39:55.909000Z",
+     "html_url": "http://127.0.0.1:8000/locations/new-york/",
+     "locale": "en",
+     "slug": "new-york",
+     "type": "locations.LocationPage"
+    },
+    "title": "Hof"
+   },
+   {
+    "id": 78,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/78/",
+     "first_published_at": "2019-02-11T23:10:22.386000Z",
+     "html_url": "http://127.0.0.1:8000/locations/hofn/",
+     "locale": "en",
+     "slug": "hofn",
+     "type": "locations.LocationPage"
+    },
+    "title": "Höfn"
+   },
+   {
+    "id": 65,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/65/",
+     "first_published_at": "2019-02-11T23:10:22.386000Z",
+     "html_url": "http://127.0.0.1:8000/locations/reykjavik/",
+     "locale": "en",
+     "slug": "reykjavik",
+     "type": "locations.LocationPage"
+    },
+    "title": "Reykjavik"
+   },
+   {
+    "id": 67,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/67/",
+     "first_published_at": "2019-02-11T23:15:58.149000Z",
+     "html_url": "http://127.0.0.1:8000/locations/wellington/",
+     "locale": "en",
+     "slug": "wellington",
+     "type": "locations.LocationPage"
+    },
+    "title": "Selfoss"
+   },
+   {
+    "id": 66,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/66/",
+     "first_published_at": "2019-02-11T23:13:20.488000Z",
+     "html_url": "http://127.0.0.1:8000/locations/london/",
+     "locale": "en",
+     "slug": "london",
+     "type": "locations.LocationPage"
+    },
+    "title": "Vik"
+   }
+  ],
+  "meta": {
+   "total_count": 6
+  }
+ },
+ "location": null,
+ "status": 200
+}

@@ -1,0 +1,7 @@
+{
+ "body": {
+  "message": "type doesn't exist"
+ },
+ "location": null,
+ "status": 400
+}

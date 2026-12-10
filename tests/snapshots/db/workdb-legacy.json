@@ -1,0 +1,3000 @@
+{
+ "base.footer_text": [
+  {
+   "body": "<p>Copyright <b>The Wagtail Bakery</b>, 2019. All rights reserved.<br/><i>\"If you read a lot you're well read / If you eat a lot you're well bread.\"</i></p>",
+   "pk": 1
+  }
+ ],
+ "base.form_field": [
+  {
+   "choices": "",
+   "clean_name": "subject",
+   "default_value": "",
+   "field_type": "singleline",
+   "help_text": "",
+   "label": "Subject",
+   "page": 69,
+   "pk": 1,
+   "required": true,
+   "sort_order": 0
+  },
+  {
+   "choices": "",
+   "clean_name": "your_name",
+   "default_value": "",
+   "field_type": "singleline",
+   "help_text": "",
+   "label": "Your Name",
+   "page": 69,
+   "pk": 2,
+   "required": true,
+   "sort_order": 1
+  },
+  {
+   "choices": "",
+   "clean_name": "your_email",
+   "default_value": "you@example.com",
+   "field_type": "email",
+   "help_text": "",
+   "label": "Your Email",
+   "page": 69,
+   "pk": 3,
+   "required": true,
+   "sort_order": 2
+  },
+  {
+   "choices": "Comment, Question, Feedback",
+   "clean_name": "purpose",
+   "default_value": "",
+   "field_type": "dropdown",
+   "help_text": "",
+   "label": "Purpose",
+   "page": 69,
+   "pk": 4,
+   "required": true,
+   "sort_order": 3
+  },
+  {
+   "choices": "",
+   "clean_name": "body",
+   "default_value": "",
+   "field_type": "multiline",
+   "help_text": "What's on your mind?",
+   "label": "Body",
+   "page": 69,
+   "pk": 5,
+   "required": true,
+   "sort_order": 4
+  }
+ ],
+ "base.form_page": [
+  {
+   "body": [
+    {
+     "id": "d2a8dcaa-b36f-409a-80f0-98e57aa7f13e",
+     "type": "paragraph_block",
+     "value": "<p>We'd love to hear from you! Drop us a line to let us know what you liked or didn't like about your recent store visit, or if you have comments or questions about this site. </p><p>This form is for demo purposes only - email goes nowhere. Developers:  Edit the \"To Address\" field in the Form object in the Wagtail admin, and see the Email notes in the project readme to make your instance send live email.</p>"
+    }
+   ],
+   "from_address": "you@example.com",
+   "image": null,
+   "page_ptr": 69,
+   "pk": 69,
+   "subject": "Contact message from Wagtail Demo site",
+   "thank_you_text": "<p>Thanks!</p><p>We've received your message and will get back to you shortly.</p>",
+   "to_address": "us@example.com"
+  }
+ ],
+ "base.gallery_page": [
+  {
+   "body": [],
+   "collection": 2,
+   "image": 23,
+   "introduction": "Some of our best-baked images, from around the world.",
+   "page_ptr": 70,
+   "pk": 70
+  }
+ ],
+ "base.home_page": [
+  {
+   "body": [
+    {
+     "id": "37ddc343-e9a3-4576-ac37-c6068a993900",
+     "type": "paragraph_block",
+     "value": "<p><b>Bread</b> is a <a href=\"https://en.wikipedia.org/wiki/Staple_food\">staple food</a> prepared from a <a href=\"https://en.wikipedia.org/wiki/Dough\">dough</a> of <a href=\"https://en.wikipedia.org/wiki/Flour\">flour</a> and <a href=\"https://en.wikipedia.org/wiki/Water\">water</a>, usually by <a href=\"https://en.wikipedia.org/wiki/Baking\">baking</a>. Throughout recorded history it has been popular around the world and is one of the oldest artificial foods, having been of importance since the dawn of <a href=\"https://en.wikipedia.org/wiki/Agriculture#History\">agriculture</a>.</p><p>Proportions of types of flour and other ingredients vary widely, as do modes of preparation. As a result, types, shapes, sizes, and textures of breads differ around the world. Bread may be <a href=\"https://en.wikipedia.org/wiki/Leaven\">leavened</a> by processes such as reliance on naturally occurring <a href=\"https://en.wikipedia.org/wiki/Sourdough\">sourdough</a> microbes, chemicals, industrially produced yeast, or high-pressure aeration. Some bread is cooked before it can leaven, including for traditional or religious reasons. Non-cereal ingredients such as fruits, nuts and fats may be included. Commercial bread commonly contains additives to improve flavor, texture, color, shelf life, and ease of manufacturing.</p>"
+    }
+   ],
+   "featured_section_1": 3,
+   "featured_section_1_title": "Breads",
+   "featured_section_2": 63,
+   "featured_section_2_title": "Locations",
+   "featured_section_3": 61,
+   "featured_section_3_title": "Blog",
+   "hero_cta": "Learn more about Wagtail",
+   "hero_cta_link": 76,
+   "hero_text": "A sample site designed to demonstrate the capabilities of the Wagtail Content Management System.",
+   "image": 9,
+   "page_ptr": 60,
+   "pk": 60,
+   "promo_image": 37,
+   "promo_text": "<p>There's a lot that we can say about our bread but frankly we think you need to taste it to believe it. Crafted from lines of Python, Django and the old staples of HTML, CSS and JS we think you'll love what we're baking. With our demonstrations across our fair Island you're never far from a treat. Come visit us whenever you're nearby.</p>",
+   "promo_title": "Our most excellent bread"
+  }
+ ],
+ "base.people": [
+  {
+   "first_name": "Roberta",
+   "image": 8,
+   "job_title": "Editorial Manager",
+   "last_name": "Johnson",
+   "pk": 1
+  },
+  {
+   "first_name": "Olivia",
+   "image": 52,
+   "job_title": "Director",
+   "last_name": "Ava",
+   "pk": 2
+  },
+  {
+   "first_name": "Lightnin'",
+   "image": 53,
+   "job_title": "Designer",
+   "last_name": "Hopkins",
+   "pk": 3
+  },
+  {
+   "first_name": "Muddy",
+   "image": 51,
+   "job_title": "Assistant Editor",
+   "last_name": "Waters",
+   "pk": 4
+  }
+ ],
+ "base.standard_page": [
+  {
+   "body": [
+    {
+     "id": "18c45476-c8c3-4a0d-b047-207b64cbe10b",
+     "type": "paragraph_block",
+     "value": "<h2>Welcome to the Wagtail Demo Site!</h2><p>If you've gotten this far, congratulations - you're running an instance of a killer content management system written for and on top of Django, <i>the framework for perfectionists with deadlines.</i></p><p>What does Wagtail get you that Django alone does not? </p><p></p><ul><li>Focus on content creators/managers, rather than developers (but developer-friendly!)</li><li>\"Page-centric\" content modeling</li><li>Beautiful, modern, intuitive user interface optimized for content people</li><li>Super-powerful hierarchical content management (\"content trees\")</li><li>User- and group-based permissions system attached to content hierarchies</li><li>Flexible image resizing with a ton of image display helpers</li><li>Innovative \"<a href=\"https://torchbox.com/blog/rich-text-fields-and-faster-horses/\">StreamFields</a>\" as an alternative to traditional \"anything goes\" rich text fields</li><li>Intuitive choosers for embedded Pages, Images, Documents and other content</li><li>Native integration with ElasticSearch to help you build powerful search features</li><li>Template tags to help create image renditions, smart links, and to navigate content trees</li></ul><p>If you're new to Wagtail, there are two primary paths to learning:</p><p></p><ul><li>The source code that powers this demo site</li><li>The official <a href=\"https://docs.wagtail.org/en/stable/getting_started/index.html\">tutorial</a></li></ul><p></p><p></p>"
+    }
+   ],
+   "image": 41,
+   "introduction": "Things to know about this demo site",
+   "page_ptr": 76,
+   "pk": 76
+  }
+ ],
+ "blog.blog_index_page": [
+  {
+   "image": 11,
+   "introduction": "Welcome to our blog",
+   "page_ptr": 61,
+   "pk": 61
+  }
+ ],
+ "blog.blog_page": [
+  {
+   "body": [
+    {
+     "id": "4ba92343-a00d-4fcc-9772-9d230b32cd96",
+     "type": "paragraph_block",
+     "value": "<p>Yeasts are eukaryotic, single-celled microorganisms classified as members of the fungus kingdom. The yeast lineage[which?] originated hundreds of millions of years ago, and 1,500 species are currently identified.[1][2][3] They are estimated to constitute 1% of all described fungal species.[4] Yeasts are unicellular organisms which evolved from multicellular ancestors,[5] with some species having the ability to develop multicellular characteristics by forming strings of connected budding cells known as pseudohyphae or false hyphae.[6] Yeast sizes vary greatly, depending on species and environment, typically measuring 3–4 µm in diameter, although some yeasts can grow to 40 µm in size.[7] Most yeasts reproduce asexually by mitosis, and many do so by the asymmetric division process known as budding.</p><h3>Contrast with Molds</h3><p>Yeasts, with their single-celled growth habit, can be contrasted with molds, which grow hyphae. Fungal species that can take both forms (depending on temperature or other conditions) are called dimorphic fungi (\"dimorphic\" means \"having two forms\").<br/></p><p>By fermentation, the yeast species Saccharomyces cerevisiae converts carbohydrates to carbon dioxide and alcohols – for thousands of years the carbon dioxide has been used in baking and the alcohol in alcoholic beverages.[8] It is also a centrally important model organism in modern cell biology research, and is one of the most thoroughly researched eukaryotic microorganisms. Researchers have used it to gather information about the biology of the eukaryotic cell and ultimately human biology.[9] Other species of yeasts, such as Candida albicans, are opportunistic pathogens and can cause infections in humans. Yeasts have recently been used to generate electricity in microbial fuel cells,[10] and produce ethanol for the biofuel industry.<br/></p><p>Yeasts do not form a single taxonomic or phylogenetic grouping. The term \"yeast\" is often taken as a synonym for Saccharomyces cerevisiae,[11] but the phylogenetic diversity of yeasts is shown by their placement in two separate phyla: the Ascomycota and the Basidiomycota. The budding yeasts (\"true yeasts\") are classified in the order Saccharomycetales,[12] within the phylum Ascomycota.<br/></p>"
+    },
+    {
+     "id": "89eca8b4-0203-4f7a-b8e1-eee9a30176ae",
+     "type": "image_block",
+     "value": {
+      "attribution": "Creative Commons",
+      "caption": "Raised Yummy",
+      "image": 39
+     }
+    }
+   ],
+   "date_published": "2019-01-12",
+   "image": 21,
+   "introduction": "Yeasts, with their single-celled growth habit, can be contrasted with molds, which grow hyphae. Fungal species that can take both forms (depending on temperature or other conditions) are called dimorphic fungi (\"dimorphic\" means \"having two forms\").",
+   "page_ptr": 62,
+   "pk": 62,
+   "subtitle": "The art of cultivating yeast",
+   "tags": [
+    3,
+    4
+   ]
+  },
+  {
+   "body": [
+    {
+     "id": "d1470ab4-bb8e-4c86-9691-244d9e37e17e",
+     "type": "paragraph_block",
+     "value": "<p>Heat is <b>gradually</b> transferred \"from the surface of cakes, cookies, and breads to their centre. As heat travels through it transforms batters and doughs into baked goods with a firm dry crust and a softer centre\".[2] Baking can be combined with grilling to produce a hybrid barbecue variant by using both methods simultaneously, or one after the other. Baking is related to barbecuing because the concept of the masonry oven is similar to that of a smoke pit.</p>"
+    },
+    {
+     "id": "e270c4cc-0615-4872-9d5a-c9d3e271fccd",
+     "type": "image_block",
+     "value": {
+      "attribution": "Creative Commons",
+      "caption": "Soda Bread",
+      "image": 24
+     }
+    },
+    {
+     "id": "13599d8a-7533-4467-9b9e-da8664d5c041",
+     "type": "paragraph_block",
+     "value": "<p>Because of historical social and familial roles, <a href=\"https://en.wikipedia.org/wiki/Baking\">baking</a> has traditionally been performed at home by women for domestic consumption and by men in bakeries and restaurants for local consumption. When production was industrialized, baking was automated by machines in large factories. The art of baking remains a fundamental skill and is important for nutrition, as baked goods, especially breads, are a common but important food, both from an economic and cultural point of view. A person who prepares baked goods as a profession is called a baker.</p>"
+    },
+    {
+     "id": "0503c833-321d-42cc-a000-1c782fc4dc01",
+     "type": "image_block",
+     "value": {
+      "attribution": "",
+      "caption": "",
+      "image": 12
+     }
+    }
+   ],
+   "date_published": "2019-02-14",
+   "image": 22,
+   "introduction": "Baking is a method of cooking food that uses prolonged dry heat, normally in an oven, but also in hot ashes, or on hot stones. The most common baked item is bread but many other types of foods are baked.",
+   "page_ptr": 68,
+   "pk": 68,
+   "subtitle": "The art of baking",
+   "tags": [
+    3,
+    13
+   ]
+  },
+  {
+   "body": [
+    {
+     "id": "21a6c772-8830-4c8e-9003-850188c50a9a",
+     "type": "paragraph_block",
+     "value": "<p>Four grain types dominated in the Nordic countries: barley and rye are the oldest; wheat and oats are more recent. During the Iron Age (500 AD – 1050 AD), rye became the most commonly used grain, followed by barley and oats. Rye was also the most commonly used grain for bread up until the beginning of the 20th century. Today, older grain types such as emmer and spelt are once again being cultivated and new bread types are being developed from these grains.</p><p>Archaeological finds in Denmark indicate use of the two triticum (wheat) species, emmer and einkorn, during the Mesolithic Period (8900 BC – 3900 BC). There is no direct evidence of bread-making, but cereals have been crushed, cooked and served as porridge since at least 4,200 BC. During the Neolithic Period (3900 BC – 1800 BC), when agriculture was introduced, barley seems to have taken over to some extent, and ceramic plates apparently used for baking are found. Moulded cereals, with water added to make a dough and baked or fried in the shape of bread, are known as burial gifts in Iron Age graves (200 AD onwards) in the Mälardalen area of central Sweden. However, it is not certain that this bread was eaten; it could just have been a burial gift. During the Bronze Age (1800 BC – 500 AD), oats and the triticum species spelt seem to have been the most commonly used grains, and we see the first real ovens, probably used for baking small loaves and perhaps the first bread (probably around 400 AD).</p><p><br/></p>"
+    },
+    {
+     "id": "e3088381-7a4b-4095-a929-ea67addeab52",
+     "type": "image_block",
+     "value": {
+      "attribution": "Creative Commons",
+      "caption": "Baking Soda",
+      "image": 42
+     }
+    },
+    {
+     "id": "5aa8fedf-6faf-4835-b2bc-d466af2874e7",
+     "type": "paragraph_block",
+     "value": "<p>Scandinavian soldiers in Roman times apparently learned baking techniques when working as mercenaries in the Roman army (200–400 AD). They subsequently took the technique home with them to show that they had been employed in high status work on the continent[citation needed]. Early Christian traditions promoted an interest in bread. Culturally, German traditions have influenced most of the bread types in the Nordic countries. In the eastern part of Finland, there is a cultural link to Russia and Slavic bread traditions.</p><p>In the Nordic countries, bread was the main part of a meal until the late 18th century. Four different bread regions can be found in the Nordic area in the late 19th century. In the south, soft rye bread dominated. Further north came crisp bread, usually baked with rye, then thin and crispy barley bread. In the far north, soft barley loaves dominated. During the 19th century, potatoes began to become the centrepiece of meals and bread was put aside as an extra source of carbohydrates in a meal. Bread still retained its key function for breakfast, as the open sandwich is a starter for most Nordic people today and potatoes are used as a centrepiece in lunches and dinners.</p>"
+    },
+    {
+     "id": "ee6290cc-8d74-4e45-b331-fc82f193ce4f",
+     "type": "image_block",
+     "value": {
+      "attribution": "Creative Commons",
+      "caption": "Fresh baked",
+      "image": 14
+     }
+    },
+    {
+     "id": "b9629902-f27f-4f77-9eaa-472e77bbde0e",
+     "type": "paragraph_block",
+     "value": "<p>A history of Nordic bread from around 1000 AD and some contemporary types and bread innovations is presented below. Countries are presented in alphabetic order (Denmark, Finland, Iceland, Norway and Sweden). The names of the bread types are mostly given in both the contemporary national language and in English.</p>"
+    }
+   ],
+   "date_published": "2019-03-21",
+   "image": 23,
+   "introduction": "Nordic bread culture has existed in Denmark, Finland, Norway, and Sweden from prehistoric time through to the present.",
+   "page_ptr": 72,
+   "pk": 72,
+   "subtitle": "Viking bakeries and Norse donuts",
+   "tags": [
+    4,
+    8
+   ]
+  },
+  {
+   "body": [
+    {
+     "id": "ee3be999-05e8-4571-90c2-2682e43e9569",
+     "type": "paragraph_block",
+     "value": "<p>Since it has long been known and is widely used, the salt has many related names such as baking soda, bread soda, cooking soda, and bicarbonate of soda. In colloquial usage, the names sodium bicarbonate and bicarbonate of soda are often truncated. Forms such as sodium bicarb, bicarb soda, bicarbonate, bicarb, or even bica are common. The word saleratus, from Latin <i>sal æratus</i> meaning \"aerated salt\", was widely used in the 19th century for both sodium bicarbonate and potassium bicarbonate.</p>"
+    },
+    {
+     "id": "397c6b82-ef26-4241-b5fe-72e9b68e7a8c",
+     "type": "image_block",
+     "value": {
+      "attribution": "Creative Commons",
+      "caption": "Fresh baked",
+      "image": 15
+     }
+    },
+    {
+     "id": "2df6d974-8b5d-437c-8827-41b43f70bcea",
+     "type": "paragraph_block",
+     "value": "<p>The prefix, bi, in bicarbonate comes from an outdated naming system and is based on the observation that there is twice as much carbonate (CO3) per sodium in <a href=\"https://en.wikipedia.org/wiki/Sodium_bicarbonate\">sodium bicarbonate</a> (NaHCO3) as there is carbonate per sodium in sodium carbonate (Na2CO3) and other carbonates. The modern way of analyzing the situation based on the exact chemical composition (which was unknown when the name sodium bicarbonate was coined) says this the other way around: there is half as much sodium in NaHCO3 as in Na2CO3 (Na versus Na2).</p>"
+    },
+    {
+     "id": "3184d699-b966-4c4a-b9a6-562eb3e288c4",
+     "type": "image_block",
+     "value": {
+      "attribution": "Creative Commons",
+      "caption": "Cornucopia of Breads",
+      "image": 37
+     }
+    }
+   ],
+   "date_published": "2019-02-08",
+   "image": 42,
+   "introduction": "During the early years of European settlement of the Americas, settlers and some groups of Indigenous peoples of the Americas used soda or pearl ash, more commonly known as potash (pot ash) or potassium carbonate, as a leavening agent (the forerunner to baking soda) in quick breads.",
+   "page_ptr": 73,
+   "pk": 73,
+   "subtitle": "The ingredients of traditional soda bread are flour, bread soda, salt, and buttermilk.",
+   "tags": [
+    3,
+    8,
+    9
+   ]
+  },
+  {
+   "body": [
+    {
+     "id": "ef9f9c93-a6b9-409b-a1e5-60c3b3d3a061",
+     "type": "paragraph_block",
+     "value": "<p>Sandwich breads are produced in many varieties, such as white, whole wheat, sourdough, rye, multigrain and others. Sandwich bread may be formulated to slice easily,[8] cleanly or uniformly, and may have a fine crumb (the soft, inner part of bread) and a light texture.[4] Sandwich bread may be designed to have a balanced proportion of crumb and crust, whereby the bread holds and supports fillings in place and reduces drips and messiness. <a href=\"https://en.wikipedia.org/wiki/Sandwich_bread\">Some may be designed</a> to not become crumbly, hardened, dried or have too squishy a texture.</p>"
+    },
+    {
+     "id": "5805a270-ee76-4bdc-812d-52cd0014f77d",
+     "type": "block_quote",
+     "value": {
+      "attribute_name": "Jim Davis",
+      "text": "Vegetables are a must on a diet. I suggest carrot cake, zucchini bread, and pumpkin pie."
+     }
+    },
+    {
+     "id": "8ed168ed-96d8-49b6-8e60-473e0ad7c9c9",
+     "type": "image_block",
+     "value": {
+      "attribution": "Creative Commons",
+      "caption": "Belgian Waffle",
+      "image": 35
+     }
+    },
+    {
+     "id": "d9e79c36-615e-4214-b667-0225b5b1d4c9",
+     "type": "paragraph_block",
+     "value": "<p>Sandwich bread can refer to cross-sectionally square, sliced white and wheat bread, which has been described as \"perfectly designed for holding square luncheon meat\".[10] The bread used for preparing finger sandwiches is sometimes referred to as sandwich bread.[10] Pan de molde is a sandwich loaf.[11][12] Some sandwich breads are designed for use in the creation of specific types of sandwiches, such as the submarine sandwich.[13] For barbecuing, use of a high-quality white sandwich bread has been described as suitable for toasting over a fire.[14] Gluten-free sandwich bread may be prepared using gluten-free flour, teff flour.[15][16] and other ingredients.<br/></p><p>In the 1930s in the United States, the term sandwich loaf referred to sliced bread.[10] In contemporary times, U.S. consumers sometimes refer to white bread such as Wonder Bread as sandwich bread and sandwich loaf.[1] Wonder Bread produced and marketed a bread called Wonder Round sandwich bread, which was designed to be used with round-shaped cold cuts and other fillings such as eggs and hamburgers, but it was discontinued due to low consumer demand.[17] American sandwich breads have historically included some fat derived from the use of milk or oil to enrich the bread.</p>"
+    }
+   ],
+   "date_published": "2019-02-02",
+   "image": 25,
+   "introduction": "Sandwich bread (also referred to as sandwich loaf)  is bread that is prepared specifically to be used for the preparation of sandwiches.",
+   "page_ptr": 74,
+   "pk": 74,
+   "subtitle": "Innovation in the brick oven",
+   "tags": [
+    7,
+    10
+   ]
+  },
+  {
+   "body": [
+    {
+     "id": "d68411e8-7c3b-4f28-80e6-c71291038741",
+     "type": "paragraph_block",
+     "value": "<p>Despite its name, it is in fact a cake, and not a pie.[2] The dessert acquired its name when cakes and pies were cooked in the same pans, and the words were used interchangeably.[3] In the latter part of the 19th century, this type of cake was variously called a \"cream pie\", a \"chocolate cream pie\", or a \"custard cake\".[3]</p><p>Owners of the Parker House Hotel in Boston claim that the Boston cream pie was first created at the hotel by Armenian-French chef M. Sanzian in 1856.[4] Called a \"Chocolate Cream Pie\", this cake consisted of two layers of French butter sponge cake filled with crème pâtissière and brushed with a rum syrup, its side coated with crème pâtissière overlain with toasted sliced almonds, and the top coated with chocolate fondant.[5] However, historians dispute this claim to primacy; while this cake may have been served then, there is no specific contemporaneous evidence of it, and custard-filled cake was already popular at that time.[3]</p>"
+    },
+    {
+     "id": "55cf4e6a-08aa-4d37-a5fd-8810354b747a",
+     "type": "image_block",
+     "value": {
+      "attribution": "Creative Commons",
+      "caption": "Central Bakery",
+      "image": 15
+     }
+    },
+    {
+     "id": "97541bb1-9357-4741-bb52-c34ae4289d93",
+     "type": "paragraph_block",
+     "value": "<p>The cake is likely derived from the Washington pie, a two-layer yellow cake filled with jam and topped with confectioner's sugar, for which pastry cream of custard eventually replaced the jam, and a chocolate glaze replaced the confectioner's sugar.[2] Today, the cake is topped with a chocolate glaze (such as ganache) and sometimes powdered sugar or a cherry.</p><p>The name first appeared in the 1872 Methodist Almanac.[3] Another early printed use of the term \"Boston cream pie\" occurred in the Granite Iron Ware Cook Book, printed in 1878.[2] The earliest known recipe of the modern variant was printed in Miss Parloa's Kitchen Companion in 1887 as \"Chocolate Cream Pie\".[2]</p>"
+    }
+   ],
+   "date_published": "2019-02-24",
+   "image": 43,
+   "introduction": "A Boston cream pie is a yellow butter cake that is filled with custard or cream and topped with chocolate glaze.",
+   "page_ptr": 77,
+   "pk": 77,
+   "subtitle": "Banana toffee chocolate pie?",
+   "tags": [
+    11
+   ]
+  }
+ ],
+ "blog.blog_page_tag": [
+  {
+   "content_object": 62,
+   "pk": 52,
+   "tag": 3
+  },
+  {
+   "content_object": 62,
+   "pk": 53,
+   "tag": 4
+  },
+  {
+   "content_object": 74,
+   "pk": 76,
+   "tag": 10
+  },
+  {
+   "content_object": 74,
+   "pk": 77,
+   "tag": 7
+  },
+  {
+   "content_object": 68,
+   "pk": 87,
+   "tag": 3
+  },
+  {
+   "content_object": 68,
+   "pk": 88,
+   "tag": 13
+  },
+  {
+   "content_object": 72,
+   "pk": 89,
+   "tag": 8
+  },
+  {
+   "content_object": 72,
+   "pk": 90,
+   "tag": 4
+  },
+  {
+   "content_object": 73,
+   "pk": 94,
+   "tag": 8
+  },
+  {
+   "content_object": 73,
+   "pk": 95,
+   "tag": 9
+  },
+  {
+   "content_object": 73,
+   "pk": 96,
+   "tag": 3
+  },
+  {
+   "content_object": 77,
+   "pk": 97,
+   "tag": 11
+  }
+ ],
+ "blog.blog_people_relationship": [
+  {
+   "page": 62,
+   "people": 1,
+   "pk": 2,
+   "sort_order": 0
+  },
+  {
+   "page": 68,
+   "people": 2,
+   "pk": 3,
+   "sort_order": 0
+  },
+  {
+   "page": 72,
+   "people": 3,
+   "pk": 4,
+   "sort_order": 0
+  },
+  {
+   "page": 73,
+   "people": 3,
+   "pk": 5,
+   "sort_order": 0
+  },
+  {
+   "page": 74,
+   "people": 1,
+   "pk": 6,
+   "sort_order": 0
+  },
+  {
+   "page": 74,
+   "people": 3,
+   "pk": 7,
+   "sort_order": 1
+  },
+  {
+   "page": 73,
+   "people": 1,
+   "pk": 8,
+   "sort_order": 1
+  },
+  {
+   "page": 77,
+   "people": 2,
+   "pk": 9,
+   "sort_order": 0
+  }
+ ],
+ "breads.bread_ingredient": [
+  {
+   "name": "Yeast",
+   "pk": 1
+  },
+  {
+   "name": "Flour",
+   "pk": 2
+  },
+  {
+   "name": "Water",
+   "pk": 3
+  },
+  {
+   "name": "Cinnamon",
+   "pk": 4
+  },
+  {
+   "name": "Salt",
+   "pk": 5
+  }
+ ],
+ "breads.bread_page": [
+  {
+   "body": [],
+   "bread_type": 4,
+   "image": 26,
+   "ingredients": [],
+   "introduction": "It is not readily agreed exactly when or where the bread originated, except it existed before 1850 in Rockport, Massachusetts. It is thought to have come from the local fishing community, but it may have come through the Finnish community of local stonecutters.",
+   "origin": 3,
+   "page_ptr": 34,
+   "pk": 34
+  },
+  {
+   "body": [],
+   "bread_type": 5,
+   "image": 34,
+   "ingredients": [],
+   "introduction": "Anpan was first made in 1875, during the Meiji period, by a man called Yasubei Kimura, a samurai who lost his job with the rise of the conscript Imperial Army and the dissolution of the samurai as a social class.",
+   "origin": 4,
+   "page_ptr": 35,
+   "pk": 35
+  },
+  {
+   "body": [],
+   "bread_type": 6,
+   "image": 28,
+   "ingredients": [],
+   "introduction": "Appam is a type of pancake made with fermented rice batter and coconut milk. It is a common food in Kerala, Tamil Nadu and Sri Lanka. It is eaten most frequently for breakfast or dinner.",
+   "origin": 5,
+   "page_ptr": 36,
+   "pk": 36
+  },
+  {
+   "body": [],
+   "bread_type": 7,
+   "image": 29,
+   "ingredients": [],
+   "introduction": "Arepa  is a type of food made of ground maize dough or cooked flour prominent in the cuisine of Colombia and Venezuela.",
+   "origin": 6,
+   "page_ptr": 37,
+   "pk": 37
+  },
+  {
+   "body": [],
+   "bread_type": 4,
+   "image": 30,
+   "ingredients": [],
+   "introduction": "Though the origins of bagels are somewhat obscure, it is known that they were widely consumed in eastern European Jewish communities from the 17th century.",
+   "origin": 8,
+   "page_ptr": 39,
+   "pk": 39
+  },
+  {
+   "body": [],
+   "bread_type": 4,
+   "image": 31,
+   "ingredients": [],
+   "introduction": "A baguette has a diameter of about 5 or 6 centimetres  and a usual length of about 65 centimetres (26 in), although a baguette can be up to a metre (39 in) long.",
+   "origin": 9,
+   "page_ptr": 40,
+   "pk": 40
+  },
+  {
+   "body": [],
+   "bread_type": 2,
+   "image": 32,
+   "ingredients": [],
+   "introduction": "Bammies, like wheat bread and tortillas, are served at any meal or consumed as a snack.",
+   "origin": 11,
+   "page_ptr": 42,
+   "pk": 42
+  },
+  {
+   "body": [],
+   "bread_type": 11,
+   "image": 33,
+   "ingredients": [],
+   "introduction": "When consumed, bazin may be \"crumpled and eaten with the fingers.\"",
+   "origin": 18,
+   "page_ptr": 49,
+   "pk": 49
+  },
+  {
+   "body": [],
+   "bread_type": 14,
+   "image": 40,
+   "ingredients": [],
+   "introduction": "Bhakri  is a round flat unleavened bread often used in the cuisine of the state of mainly Maharashtra, but also in Gujarat.",
+   "origin": 21,
+   "page_ptr": 53,
+   "pk": 53
+  },
+  {
+   "body": [],
+   "bread_type": 16,
+   "image": 39,
+   "ingredients": [],
+   "introduction": "Rye bread is a type of bread made with various proportions of flour from rye grain",
+   "origin": 12,
+   "page_ptr": 57,
+   "pk": 57
+  },
+  {
+   "body": [],
+   "bread_type": 2,
+   "image": 36,
+   "ingredients": [],
+   "introduction": "Perakai is made for special occasions like birthday parties, engagement parties or holidays.",
+   "origin": 24,
+   "page_ptr": 59,
+   "pk": 59
+  }
+ ],
+ "breads.bread_type": [
+  {
+   "pk": 1,
+   "title": "asdf"
+  },
+  {
+   "pk": 2,
+   "title": "Flatbread"
+  },
+  {
+   "pk": 3,
+   "title": "Buckwheat bread"
+  },
+  {
+   "pk": 4,
+   "title": "Yeast bread"
+  },
+  {
+   "pk": 5,
+   "title": "Sweet bun"
+  },
+  {
+   "pk": 6,
+   "title": "Varies widely"
+  },
+  {
+   "pk": 7,
+   "title": "Cornbread"
+  },
+  {
+   "pk": 8,
+   "title": "Various thick, round breads"
+  },
+  {
+   "pk": 9,
+   "title": "Sweet bread"
+  },
+  {
+   "pk": 10,
+   "title": "Fruit bread"
+  },
+  {
+   "pk": 11,
+   "title": "Unleavened bread"
+  },
+  {
+   "pk": 12,
+   "title": "Quick or yeast bread"
+  },
+  {
+   "pk": 13,
+   "title": "Waffle"
+  },
+  {
+   "pk": 14,
+   "title": "Unleavened Flatbread"
+  },
+  {
+   "pk": 15,
+   "title": "Yeast bread or unleavened"
+  },
+  {
+   "pk": 16,
+   "title": "Rye bread"
+  },
+  {
+   "pk": 17,
+   "title": "Bun"
+  },
+  {
+   "pk": 18,
+   "title": "Pancake"
+  }
+ ],
+ "breads.breads_index_page": [
+  {
+   "image": 9,
+   "introduction": "We feature outlandishly delicious breads sourced from every continent (except Antarctica)",
+   "page_ptr": 3,
+   "pk": 3
+  }
+ ],
+ "breads.country": [
+  {
+   "pk": 1,
+   "title": "Egypt"
+  },
+  {
+   "pk": 2,
+   "title": "Slovenia"
+  },
+  {
+   "pk": 3,
+   "title": "United States (New England)"
+  },
+  {
+   "pk": 4,
+   "title": "Japan"
+  },
+  {
+   "pk": 5,
+   "title": "India (Kerala)\nSri Lanka"
+  },
+  {
+   "pk": 6,
+   "title": "South America (Northern)"
+  },
+  {
+   "pk": 7,
+   "title": "China (Northwestern Yunnan, Naxi people)"
+  },
+  {
+   "pk": 8,
+   "title": "Polish/Ashkenazi Jewish"
+  },
+  {
+   "pk": 9,
+   "title": "France"
+  },
+  {
+   "pk": 10,
+   "title": "Tibet (Central)"
+  },
+  {
+   "pk": 11,
+   "title": "Jamaica"
+  },
+  {
+   "pk": 12,
+   "title": "Scandinavia"
+  },
+  {
+   "pk": 13,
+   "title": "United Kingdom (Scotland)"
+  },
+  {
+   "pk": 14,
+   "title": "United Kingdom (Wales)"
+  },
+  {
+   "pk": 15,
+   "title": "Iran\nAfghanistan (northwestern)"
+  },
+  {
+   "pk": 16,
+   "title": "Ireland"
+  },
+  {
+   "pk": 17,
+   "title": "Italy"
+  },
+  {
+   "pk": 18,
+   "title": "Libya"
+  },
+  {
+   "pk": 19,
+   "title": "Turkey"
+  },
+  {
+   "pk": 20,
+   "title": "North America"
+  },
+  {
+   "pk": 21,
+   "title": "India\nPakistan"
+  },
+  {
+   "pk": 22,
+   "title": "Poland"
+  },
+  {
+   "pk": 23,
+   "title": "China"
+  },
+  {
+   "pk": 24,
+   "title": "Afghanistan"
+  },
+  {
+   "pk": 25,
+   "title": "Portugal (Madeira)"
+  }
+ ],
+ "collection": [
+  {
+   "depth": 1,
+   "name": "Root",
+   "numchild": 3,
+   "path": "0001",
+   "pk": 1
+  },
+  {
+   "depth": 2,
+   "name": "Bakeries",
+   "numchild": 0,
+   "path": "00010001",
+   "pk": 2
+  },
+  {
+   "depth": 2,
+   "name": "Other",
+   "numchild": 0,
+   "path": "00010003",
+   "pk": 3
+  },
+  {
+   "depth": 2,
+   "name": "BreadPage Images",
+   "numchild": 0,
+   "path": "00010002",
+   "pk": 4
+  }
+ ],
+ "form_submission": [
+  {
+   "form_data": "{\"purpose\": \"Feedback\", \"subject\": \"What's up?\", \"body\": \"Love what you guys are doing with the site so far.\", \"your_name\": \"Scot Hacker\", \"your_email\": \"shacker@birdhouse.org\"}",
+   "page": 69,
+   "pk": 1,
+   "submit_time": "2019-02-15T16:56:48.939000+00:00"
+  }
+ ],
+ "group": [
+  {
+   "name": "Moderators",
+   "permissions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "pk": 1
+  },
+  {
+   "name": "Editors",
+   "permissions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "pk": 2
+  }
+ ],
+ "group_page_permission": [
+  {
+   "group": "Editors",
+   "page": "/",
+   "permission": "add"
+  },
+  {
+   "group": "Editors",
+   "page": "/",
+   "permission": "edit"
+  },
+  {
+   "group": "Moderators",
+   "page": "/",
+   "permission": "add"
+  },
+  {
+   "group": "Moderators",
+   "page": "/",
+   "permission": "edit"
+  },
+  {
+   "group": "Moderators",
+   "page": "/",
+   "permission": "lock"
+  },
+  {
+   "group": "Moderators",
+   "page": "/",
+   "permission": "publish"
+  },
+  {
+   "group": "Moderators",
+   "page": "/",
+   "permission": "unlock"
+  }
+ ],
+ "image": [
+  {
+   "collection": 3,
+   "created_at": "2019-02-17T07:43:46.304000+00:00",
+   "file": "original_images/roberta_johnson.jpeg",
+   "file_hash": "",
+   "file_size": 17829,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 282,
+   "pk": 8,
+   "tags": [],
+   "title": "Roberta Johnson",
+   "uploaded_by_user": 3,
+   "width": 300
+  },
+  {
+   "collection": 2,
+   "created_at": "2019-02-17T08:10:34.237000+00:00",
+   "file": "original_images/breads1.jpg",
+   "file_hash": "",
+   "file_size": 173675,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 831,
+   "pk": 9,
+   "tags": [],
+   "title": "Breads 1",
+   "uploaded_by_user": 3,
+   "width": 1080
+  },
+  {
+   "collection": 2,
+   "created_at": "2019-02-17T08:10:34.344000+00:00",
+   "file": "original_images/breads2.jpg",
+   "file_hash": "",
+   "file_size": 506419,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 1151,
+   "pk": 10,
+   "tags": [],
+   "title": "Breads 2",
+   "uploaded_by_user": 3,
+   "width": 1080
+  },
+  {
+   "collection": 2,
+   "created_at": "2019-02-17T08:10:34.580000+00:00",
+   "file": "original_images/breads3.jpg",
+   "file_hash": "",
+   "file_size": 166505,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 1080,
+   "pk": 11,
+   "tags": [],
+   "title": "Breads 3",
+   "uploaded_by_user": 3,
+   "width": 1080
+  },
+  {
+   "collection": 2,
+   "created_at": "2019-02-17T08:10:34.723000+00:00",
+   "file": "original_images/breads4.jpg",
+   "file_hash": "",
+   "file_size": 174743,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 1240,
+   "pk": 12,
+   "tags": [],
+   "title": "Breads 4",
+   "uploaded_by_user": 3,
+   "width": 1080
+  },
+  {
+   "collection": 2,
+   "created_at": "2019-02-19T08:08:37.723000+00:00",
+   "file": "original_images/bread5.jpg",
+   "file_hash": "",
+   "file_size": 127107,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 600,
+   "pk": 14,
+   "tags": [],
+   "title": "Breads 5",
+   "uploaded_by_user": 3,
+   "width": 800
+  },
+  {
+   "collection": 2,
+   "created_at": "2019-02-19T08:08:38.028000+00:00",
+   "file": "original_images/bread6.jpg",
+   "file_hash": "",
+   "file_size": 247052,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 756,
+   "pk": 15,
+   "tags": [],
+   "title": "Breads 6",
+   "uploaded_by_user": 3,
+   "width": 1008
+  },
+  {
+   "collection": 2,
+   "created_at": "2019-02-21T07:50:10.793000+00:00",
+   "file": "original_images/yeast.jpg",
+   "file_hash": "",
+   "file_size": 122348,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 682,
+   "pk": 21,
+   "tags": [],
+   "title": "Yeast",
+   "uploaded_by_user": 3,
+   "width": 1024
+  },
+  {
+   "collection": 2,
+   "created_at": "2019-02-21T07:59:50.671000+00:00",
+   "file": "original_images/Bedouins_making_bread.jpg",
+   "file_hash": "",
+   "file_size": 408107,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 669,
+   "pk": 22,
+   "tags": [],
+   "title": "Bedouins",
+   "uploaded_by_user": 3,
+   "width": 1000
+  },
+  {
+   "collection": 2,
+   "created_at": "2019-02-21T08:05:08.529000+00:00",
+   "file": "original_images/Olandshvedebrod_6082070226.jpg",
+   "file_hash": "",
+   "file_size": 137708,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 664,
+   "pk": 23,
+   "tags": [],
+   "title": "Ølandshvedebrød",
+   "uploaded_by_user": 3,
+   "width": 1000
+  },
+  {
+   "collection": 2,
+   "created_at": "2019-02-21T08:10:30.772000+00:00",
+   "file": "original_images/soda_bread.jpg",
+   "file_hash": "",
+   "file_size": 73964,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 481,
+   "pk": 24,
+   "tags": [],
+   "title": "Soda Bread",
+   "uploaded_by_user": 3,
+   "width": 733
+  },
+  {
+   "collection": 2,
+   "created_at": "2019-02-21T08:15:16.080000+00:00",
+   "file": "original_images/sliced.jpg",
+   "file_hash": "",
+   "file_size": 297826,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 677,
+   "pk": 25,
+   "tags": [],
+   "title": "Sandwich Bread",
+   "uploaded_by_user": 3,
+   "width": 1024
+  },
+  {
+   "collection": 4,
+   "created_at": "2019-02-23T07:48:33.730000+00:00",
+   "file": "original_images/Anadama_bread_1.jpg",
+   "file_hash": "",
+   "file_size": 72910,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 800,
+   "pk": 26,
+   "tags": [],
+   "title": "Anadama_bread",
+   "uploaded_by_user": 3,
+   "width": 1200
+  },
+  {
+   "collection": 4,
+   "created_at": "2019-02-23T07:48:34.056000+00:00",
+   "file": "original_images/Appam_served_with_Coconut_Milk_in_Tamil_Nadu.JPG",
+   "file_hash": "",
+   "file_size": 79398,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 541,
+   "pk": 28,
+   "tags": [],
+   "title": "Appam",
+   "uploaded_by_user": 3,
+   "width": 1200
+  },
+  {
+   "collection": 4,
+   "created_at": "2019-02-23T07:48:34.189000+00:00",
+   "file": "original_images/Arepa_asada.JPG",
+   "file_hash": "",
+   "file_size": 56891,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 900,
+   "pk": 29,
+   "tags": [],
+   "title": "Arepa",
+   "uploaded_by_user": 3,
+   "width": 1200
+  },
+  {
+   "collection": 4,
+   "created_at": "2019-02-23T07:48:34.296000+00:00",
+   "file": "original_images/Bagel.jpg",
+   "file_hash": "",
+   "file_size": 104030,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 1038,
+   "pk": 30,
+   "tags": [],
+   "title": "Bagel",
+   "uploaded_by_user": 3,
+   "width": 1200
+  },
+  {
+   "collection": 4,
+   "created_at": "2019-02-23T07:48:34.417000+00:00",
+   "file": "original_images/Baguette_de_pain_WikiCheese_Lausanne.jpg",
+   "file_hash": "",
+   "file_size": 41014,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 583,
+   "pk": 31,
+   "tags": [],
+   "title": "Baguette",
+   "uploaded_by_user": 3,
+   "width": 1200
+  },
+  {
+   "collection": 4,
+   "created_at": "2019-02-23T07:48:34.498000+00:00",
+   "file": "original_images/Bammies.jpg",
+   "file_hash": "",
+   "file_size": 137317,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 1078,
+   "pk": 32,
+   "tags": [],
+   "title": "Bammies",
+   "uploaded_by_user": 3,
+   "width": 1200
+  },
+  {
+   "collection": 4,
+   "created_at": "2019-02-23T07:48:34.571000+00:00",
+   "file": "original_images/Bazin.jpg",
+   "file_hash": "",
+   "file_size": 112991,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 900,
+   "pk": 33,
+   "tags": [],
+   "title": "Bazin",
+   "uploaded_by_user": 3,
+   "width": 1200
+  },
+  {
+   "collection": 4,
+   "created_at": "2019-02-23T07:48:34.650000+00:00",
+   "file": "original_images/Bean-jam-bunanpankatori-cityjapan.JPG",
+   "file_hash": "",
+   "file_size": 60721,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 640,
+   "pk": 34,
+   "tags": [],
+   "title": "Bunanpankatori",
+   "uploaded_by_user": 3,
+   "width": 800
+  },
+  {
+   "collection": 4,
+   "created_at": "2019-02-23T07:48:34.735000+00:00",
+   "file": "original_images/Belgische_waffeln.jpg",
+   "file_hash": "",
+   "file_size": 151259,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 910,
+   "pk": 35,
+   "tags": [],
+   "title": "Belgian Waffle",
+   "uploaded_by_user": 3,
+   "width": 1200
+  },
+  {
+   "collection": 4,
+   "created_at": "2019-02-23T07:48:34.809000+00:00",
+   "file": "original_images/Bolani_Afghan_bread_01.jpg",
+   "file_hash": "",
+   "file_size": 104969,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 960,
+   "pk": 36,
+   "tags": [],
+   "title": "Afghan Bolani",
+   "uploaded_by_user": 3,
+   "width": 1280
+  },
+  {
+   "collection": 4,
+   "created_at": "2019-02-23T07:48:34.909000+00:00",
+   "file": "original_images/Breads_1.jpg",
+   "file_hash": "",
+   "file_size": 167917,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 796,
+   "pk": 37,
+   "tags": [],
+   "title": "Misc Breads",
+   "uploaded_by_user": 3,
+   "width": 1200
+  },
+  {
+   "collection": 4,
+   "created_at": "2019-02-23T08:18:10.895000+00:00",
+   "file": "original_images/Sourdough_rye_with_walnuts.jpg",
+   "file_hash": "",
+   "file_size": 213288,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 773,
+   "pk": 39,
+   "tags": [],
+   "title": "Rye Bread",
+   "uploaded_by_user": 3,
+   "width": 1200
+  },
+  {
+   "collection": 4,
+   "created_at": "2019-02-23T08:25:03.822000+00:00",
+   "file": "original_images/Bhakri_1.jpg",
+   "file_hash": "",
+   "file_size": 193665,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 900,
+   "pk": 40,
+   "tags": [],
+   "title": "Bhakri",
+   "uploaded_by_user": 3,
+   "width": 1200
+  },
+  {
+   "collection": 3,
+   "created_at": "2019-02-24T08:01:50.590000+00:00",
+   "file": "original_images/sprint_crew.jpg",
+   "file_hash": "",
+   "file_size": 121235,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 750,
+   "pk": 41,
+   "tags": [],
+   "title": "Sprint Crew",
+   "uploaded_by_user": 3,
+   "width": 1000
+  },
+  {
+   "collection": 3,
+   "created_at": "2019-03-22T06:13:09.773000+00:00",
+   "file": "original_images/bakingsoda.jpg",
+   "file_hash": "",
+   "file_size": 87095,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 678,
+   "pk": 42,
+   "tags": [],
+   "title": "Baking Soda",
+   "uploaded_by_user": 3,
+   "width": 1024
+  },
+  {
+   "collection": 3,
+   "created_at": "2019-03-22T06:29:18.751000+00:00",
+   "file": "original_images/bostoncream.jpg",
+   "file_hash": "",
+   "file_size": 117057,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 683,
+   "pk": 43,
+   "tags": [],
+   "title": "Boston Cream Pie",
+   "uploaded_by_user": 3,
+   "width": 1024
+  },
+  {
+   "collection": 1,
+   "created_at": "2019-03-29T17:27:55.769000+00:00",
+   "file": "original_images/aevar-gudmundsson-selfoss.jpg",
+   "file_hash": "",
+   "file_size": 167793,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 932,
+   "pk": 44,
+   "tags": [],
+   "title": "Image by Ævar Guðmundsson",
+   "uploaded_by_user": 3,
+   "width": 1400
+  },
+  {
+   "collection": 1,
+   "created_at": "2019-03-29T17:31:36.429000+00:00",
+   "file": "original_images/reykjavik-sverrir-thorolfsson.jpg",
+   "file_hash": "",
+   "file_size": 206071,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 971,
+   "pk": 45,
+   "tags": [],
+   "title": "Image by Sverrir Thorolfsson",
+   "uploaded_by_user": 3,
+   "width": 992
+  },
+  {
+   "collection": 1,
+   "created_at": "2019-03-29T17:46:14.914000+00:00",
+   "file": "original_images/hof-cornell-university-filter.jpg",
+   "file_hash": "",
+   "file_size": 279068,
+   "focal_point_height": 496,
+   "focal_point_width": 1031,
+   "focal_point_x": 518,
+   "focal_point_y": 248,
+   "height": 948,
+   "pk": 46,
+   "tags": [],
+   "title": "Glacier descending near Hof",
+   "uploaded_by_user": 3,
+   "width": 1200
+  },
+  {
+   "collection": 1,
+   "created_at": "2019-03-29T18:00:33.977000+00:00",
+   "file": "original_images/vik.jpg",
+   "file_hash": "",
+   "file_size": 207895,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 981,
+   "pk": 47,
+   "tags": [],
+   "title": "Old buildings above Vik",
+   "uploaded_by_user": 3,
+   "width": 1400
+  },
+  {
+   "collection": 1,
+   "created_at": "2019-03-29T18:04:27.068000+00:00",
+   "file": "original_images/Hofn.jpg",
+   "file_hash": "",
+   "file_size": 369123,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 800,
+   "pk": 48,
+   "tags": [],
+   "title": "Höfn from above",
+   "uploaded_by_user": 3,
+   "width": 1200
+  },
+  {
+   "collection": 1,
+   "created_at": "2019-03-29T18:08:27.770000+00:00",
+   "file": "original_images/Akranes.jpg",
+   "file_hash": "",
+   "file_size": 225856,
+   "focal_point_height": 537,
+   "focal_point_width": 1031,
+   "focal_point_x": 578,
+   "focal_point_y": 476,
+   "height": 800,
+   "pk": 49,
+   "tags": [],
+   "title": "Akranes",
+   "uploaded_by_user": 3,
+   "width": 1200
+  },
+  {
+   "collection": 3,
+   "created_at": "2019-03-31T06:36:23.486000+00:00",
+   "file": "original_images/muddy_waters_hUPkmSW.jpg",
+   "file_hash": "",
+   "file_size": 189650,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 672,
+   "pk": 51,
+   "tags": [],
+   "title": "Muddy Waters",
+   "uploaded_by_user": 3,
+   "width": 611
+  },
+  {
+   "collection": 3,
+   "created_at": "2019-04-01T07:30:10.713000+00:00",
+   "file": "original_images/olivia_ava.jpeg",
+   "file_hash": "",
+   "file_size": 46112,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 294,
+   "pk": 52,
+   "tags": [],
+   "title": "Olivia Ava",
+   "uploaded_by_user": 3,
+   "width": 300
+  },
+  {
+   "collection": 3,
+   "created_at": "2019-04-01T07:31:21.251000+00:00",
+   "file": "original_images/lightnin_hopkins.jpg",
+   "file_hash": "",
+   "file_size": 18521,
+   "focal_point_height": null,
+   "focal_point_width": null,
+   "focal_point_x": null,
+   "focal_point_y": null,
+   "height": 162,
+   "pk": 53,
+   "tags": [],
+   "title": "Lightnin' Hopkins",
+   "uploaded_by_user": 3,
+   "width": 150
+  }
+ ],
+ "locations.location_page": [
+  {
+   "address": "Hof 2,\r\nLækjarhús,\r\n785 Öræfi,\r\nIceland",
+   "body": [
+    {
+     "id": "2bd505d1-2583-4d0e-9573-0df7eefb4b6d",
+     "type": "paragraph_block",
+     "value": "<p><br/></p><p>Chocolate bar I love marzipan chupa chups soufflé chocolate bar. Biscuit caramels lollipop cookie. Macaroon I love tart pudding topping I love. Jujubes macaroon gummies pudding icing cake pastry. Candy canes candy chocolate cake I love chocolate carrot cake halvah. I love croissant I love donut. Chocolate sweet chocolate cake cotton candy soufflé caramels pie tiramisu I love. Lemon drops topping caramels. Pudding candy cotton candy gingerbread jelly beans jelly-o tiramisu cotton candy soufflé. Cake bear claw cupcake pastry gummi bears cake.</p>"
+    },
+    {
+     "id": "37b725b4-fe63-40a7-8313-6f7af10c16c4",
+     "type": "heading_block",
+     "value": {
+      "heading_text": "Never say no to more",
+      "size": "h3"
+     }
+    },
+    {
+     "id": "fa0a34df-da4e-4022-b1c1-f37e583022b5",
+     "type": "paragraph_block",
+     "value": "<p>Muffin wafer chocolate cake bonbon icing chupa chups cupcake. Pudding dragée soufflé icing caramels chupa chups sweet muffin. Pastry fruitcake pastry dessert chupa chups. Sugar plum wafer chupa chups tootsie roll candy chocolate bar soufflé sesame snaps jelly-o. Dessert macaroon jelly fruitcake jujubes marshmallow cake. Gummies soufflé cotton candy candy pastry powder topping muffin cotton candy. I love jelly beans I love I love chocolate cake fruitcake oat cake dragée dessert.</p><p>Chupa chups marzipan pie caramels cotton candy jelly-o. Pie sweet cake soufflé apple pie cake. Chocolate cake chupa chups bear claw cotton candy. I love marshmallow chocolate sweet I love. Dragée donut cotton candy jujubes ice cream. Marshmallow gummies gingerbread marzipan. Caramels tootsie roll cake. Macaroon chocolate liquorice ice cream. Candy biscuit chupa chups chocolate cake cake danish. Sesame snaps I love macaroon cupcake bear claw chocolate cake I love candy canes.</p>"
+    }
+   ],
+   "image": 46,
+   "introduction": "Pie gingerbread cake caramels chocolate cake tiramisu wafer. Gummi bears chupa chups chocolate. Topping chupa chups bonbon cake pie caramels. Pie gingerbread cake caramels chocolate cake tiramisu wafer.",
+   "lat_long": "63.9095213,-16.7093877",
+   "page_ptr": 64,
+   "pk": 64
+  },
+  {
+   "address": "Laugavegur 36,\r\n101 Reykjavík,\r\nIceland",
+   "body": [
+    {
+     "id": "89afea60-7ce0-42bb-bd65-8257fabb9917",
+     "type": "paragraph_block",
+     "value": "<p><br/></p><p>Gingerbread jujubes pudding lollipop cake sweet pudding biscuit. Dessert sweet roll gummies. Pudding jujubes powder macaroon. Lollipop sweet roll jelly-o tiramisu chupa chups marzipan tart cookie. Macaroon tootsie roll lemon drops. Fruitcake macaroon liquorice bonbon chocolate bar caramels donut pastry. Wafer candy canes jujubes powder gummi bears candy canes biscuit pastry oat cake. Halvah pastry lemon drops gummi bears lemon drops powder. Tart lollipop bonbon apple pie sugar plum gummies cake.</p><p>Soufflé sweet roll caramels toffee. Ice cream cotton candy jelly-o sweet roll sugar plum dessert chupa chups. Dragée ice cream chocolate cake candy canes sugar plum pudding cheesecake. Tart jelly beans liquorice ice cream gummi bears lollipop tiramisu. Ice cream pie sweet roll liquorice. Tiramisu jujubes lollipop chocolate tiramisu. Cotton candy jelly cake lemon drops lollipop. Tootsie roll chocolate bar jelly-o cookie wafer cookie toffee pastry. Sugar plum chocolate bar jelly beans gummies jujubes sweet chocolate cake.</p><p></p>"
+    }
+   ],
+   "image": 45,
+   "introduction": "Ice cream pie tiramisu carrot cake pie macaroon brownie wafer. Cupcake cookie cotton candy jelly-o macaroon tootsie roll ice cream. Biscuit caramels apple pie. Marshmallow lollipop gingerbread chocolate powder ice cream tootsie roll.",
+   "lat_long": "64.144018, -21.950953",
+   "page_ptr": 65,
+   "pk": 65
+  },
+  {
+   "address": "Klettsvegi 1,\r\n870 Vík,\r\nIceland",
+   "body": [
+    {
+     "id": "be606373-86f3-45e1-8c87-ea0410e58158",
+     "type": "paragraph_block",
+     "value": "<p><br/></p><p>Cupcake ipsum dolor sit. Amet cake bear claw cheesecake marshmallow donut topping. Bonbon tootsie roll tiramisu dragée. Sweet macaroon gummies tootsie roll toffee cupcake jujubes gingerbread. Chocolate bar cupcake danish muffin donut cookie soufflé carrot cake. Cake cake macaroon muffin sesame snaps marzipan apple pie cheesecake.</p>"
+    },
+    {
+     "id": "5eed553d-e353-4ab1-afcc-b2a402816451",
+     "type": "heading_block",
+     "value": {
+      "heading_text": "Now with sugar",
+      "size": "h3"
+     }
+    },
+    {
+     "id": "9cb77785-6437-4e09-9072-ac4f2698676f",
+     "type": "paragraph_block",
+     "value": "<p>Chocolate caramels cupcake jelly beans icing gummi bears fruitcake gingerbread. Cupcake dragée tootsie roll cheesecake chocolate. Jelly lemon drops lemon drops chocolate. Sesame snaps chocolate bar cheesecake tiramisu gummi bears sweet sesame snaps wafer. Pie cake macaroon sugar plum toffee icing. Bonbon sweet roll cupcake sesame snaps toffee candy fruitcake.</p><p>Cupcake cupcake soufflé jelly beans chocolate cake lemon drops. Dessert chocolate bar cotton candy. Pastry icing oat cake wafer. Marshmallow topping gummies cotton candy cake gingerbread. Donut macaroon carrot cake. Pie candy canes cupcake powder marzipan. Sweet oat cake jelly beans apple pie ice cream. Brownie caramels chupa chups marzipan. Biscuit biscuit croissant fruitcake pastry pastry.</p>"
+    }
+   ],
+   "image": 47,
+   "introduction": "Chocolate bar tiramisu toffee. Topping pie powder candy canes jujubes liquorice. Apple pie muffin marshmallow tiramisu powder cotton candy topping. Apple pie tiramisu marshmallow sesame snaps.",
+   "lat_long": "63.419061,-19.0064982",
+   "page_ptr": 66,
+   "pk": 66
+  },
+  {
+   "address": "Eyravegur,\r\n800 Selfoss,\r\nIceland",
+   "body": [
+    {
+     "id": "e8df4f32-c8ed-4f9a-99ba-6e9293a09bfb",
+     "type": "paragraph_block",
+     "value": "<p>Jelly-o marzipan fruitcake. Candy marshmallow candy canes macaroon marshmallow marshmallow sesame snaps. Cookie croissant wafer jelly beans. Bonbon sesame snaps danish chocolate bar. Pudding marzipan tootsie roll lollipop sesame snaps soufflé fruitcake. Tootsie roll jujubes cookie chocolate topping cupcake. Pudding cake gummies chupa chups jelly beans gingerbread sesame snaps gummi bears gummies. Chocolate chupa chups jelly candy canes carrot cake croissant ice cream. Bonbon sugar plum jelly beans cake tiramisu. Carrot cake gummies carrot cake macaroon wafer cake cupcake.</p><p>Jelly-o candy canes macaroon chocolate cake cheesecake cake lollipop cookie. Halvah candy topping sugar plum topping sesame snaps cotton candy topping. Sesame snaps brownie chocolate cake. Lemon drops sweet roll cookie dragée chocolate bar sugar plum jelly-o. Liquorice toffee jujubes chocolate cake cheesecake biscuit. Marshmallow chocolate bar oat cake wafer soufflé brownie fruitcake. Oat cake icing cheesecake liquorice caramels.</p>"
+    },
+    {
+     "id": "6c8cee26-cbbf-47c3-b8ae-f45539870c5f",
+     "type": "heading_block",
+     "value": {
+      "heading_text": "An awesome heading",
+      "size": "h3"
+     }
+    },
+    {
+     "id": "b6061f9d-065f-4d2b-8694-b38ad1c803a6",
+     "type": "paragraph_block",
+     "value": "<p>Brownie marzipan marshmallow tart pudding carrot cake. Cheesecake jelly beans gingerbread lollipop. Marshmallow tiramisu jelly beans apple pie gingerbread candy bonbon carrot cake. Pastry candy gummies danish pudding topping. Tart jelly-o chocolate wafer pastry brownie chocolate bar oat cake. Cookie sugar plum liquorice jelly beans. Sweet jujubes candy canes sweet chocolate chocolate cookie chocolate cookie. Cookie pudding toffee tart.</p>"
+    }
+   ],
+   "image": 44,
+   "introduction": "Gummies dessert cake pastry jujubes cotton candy apple pie chocolate bar muffin. Bonbon soufflé icing brownie cheesecake candy canes. Sesame snaps chocolate pudding soufflé powder pastry pastry jelly beans. Chocolate cake caramels gingerbread bear claw gingerbread jelly-o.",
+   "lat_long": "63.9375899, -21.0419085",
+   "page_ptr": 67,
+   "pk": 67
+  },
+  {
+   "address": "Hafnarbraut,\r\n780 Höfn í Hornafirði,\r\nIceland",
+   "body": [
+    {
+     "id": "4b8f87d2-d7f6-4b4e-a22d-6bc8a96ef9ee",
+     "type": "paragraph_block",
+     "value": "<p><br/></p><p>Gingerbread jujubes pudding lollipop cake sweet pudding biscuit. Dessert sweet roll gummies. Pudding jujubes powder macaroon. Lollipop sweet roll jelly-o tiramisu chupa chups marzipan tart cookie. Macaroon tootsie roll lemon drops. Fruitcake macaroon liquorice bonbon chocolate bar caramels donut pastry. Wafer candy canes jujubes powder gummi bears candy canes biscuit pastry oat cake. Halvah pastry lemon drops gummi bears lemon drops powder. Tart lollipop bonbon apple pie sugar plum gummies cake.</p><p>Soufflé sweet roll caramels toffee. Ice cream cotton candy jelly-o sweet roll sugar plum dessert chupa chups. Dragée ice cream chocolate cake candy canes sugar plum pudding cheesecake. Tart jelly beans liquorice ice cream gummi bears lollipop tiramisu. Ice cream pie sweet roll liquorice. Tiramisu jujubes lollipop chocolate tiramisu. Cotton candy jelly cake lemon drops lollipop. Tootsie roll chocolate bar jelly-o cookie wafer cookie toffee pastry. Sugar plum chocolate bar jelly beans gummies jujubes sweet chocolate cake.</p><p></p>"
+    }
+   ],
+   "image": 48,
+   "introduction": "Ice cream pie tiramisu carrot cake pie macaroon brownie wafer. Cupcake cookie cotton candy jelly-o macaroon tootsie roll ice cream. Biscuit caramels apple pie. Marshmallow lollipop gingerbread chocolate powder ice cream tootsie roll.",
+   "lat_long": "64.2518583,-15.2037097",
+   "page_ptr": 78,
+   "pk": 78
+  },
+  {
+   "address": "Skagabraut 43,\r\n300 Akranes,\r\nIceland",
+   "body": [
+    {
+     "id": "5300f935-4fa2-4cc9-9974-3568c4b5a146",
+     "type": "paragraph_block",
+     "value": "<p><br/></p><p>Gingerbread jujubes pudding lollipop cake sweet pudding biscuit. Dessert sweet roll gummies. Pudding jujubes powder macaroon. Lollipop sweet roll jelly-o tiramisu chupa chups marzipan tart cookie. Macaroon tootsie roll lemon drops. Fruitcake macaroon liquorice bonbon chocolate bar caramels donut pastry. Wafer candy canes jujubes powder gummi bears candy canes biscuit pastry oat cake. Halvah pastry lemon drops gummi bears lemon drops powder. Tart lollipop bonbon apple pie sugar plum gummies cake.</p><p>Soufflé sweet roll caramels toffee. Ice cream cotton candy jelly-o sweet roll sugar plum dessert chupa chups. Dragée ice cream chocolate cake candy canes sugar plum pudding cheesecake. Tart jelly beans liquorice ice cream gummi bears lollipop tiramisu. Ice cream pie sweet roll liquorice. Tiramisu jujubes lollipop chocolate tiramisu. Cotton candy jelly cake lemon drops lollipop. Tootsie roll chocolate bar jelly-o cookie wafer cookie toffee pastry. Sugar plum chocolate bar jelly beans gummies jujubes sweet chocolate cake.</p><p></p>"
+    }
+   ],
+   "image": 49,
+   "introduction": "Ice cream pie tiramisu carrot cake pie macaroon brownie wafer. Cupcake cookie cotton candy jelly-o macaroon tootsie roll ice cream. Biscuit caramels apple pie. Marshmallow lollipop gingerbread chocolate powder ice cream tootsie roll.",
+   "lat_long": "64.3214253,-22.0674947",
+   "page_ptr": 79,
+   "pk": 79
+  }
+ ],
+ "locations.locations_index_page": [
+  {
+   "image": 10,
+   "introduction": "You can find our fine bakeries in friendly cities all over the world.",
+   "page_ptr": 63,
+   "pk": 63
+  }
+ ],
+ "locations.operating_hours": [
+  {
+   "closed": false,
+   "closing_time": "18:00:00",
+   "day": "MON",
+   "location": 64,
+   "opening_time": "08:00:00",
+   "pk": 1,
+   "sort_order": 0
+  },
+  {
+   "closed": false,
+   "closing_time": "20:00:00",
+   "day": "TUES",
+   "location": 64,
+   "opening_time": "08:00:00",
+   "pk": 2,
+   "sort_order": 1
+  },
+  {
+   "closed": false,
+   "closing_time": "20:00:00",
+   "day": "WED",
+   "location": 64,
+   "opening_time": "08:00:00",
+   "pk": 3,
+   "sort_order": 2
+  },
+  {
+   "closed": false,
+   "closing_time": "17:00:00",
+   "day": "THUR",
+   "location": 64,
+   "opening_time": "08:00:00",
+   "pk": 4,
+   "sort_order": 3
+  },
+  {
+   "closed": false,
+   "closing_time": "18:00:00",
+   "day": "MON",
+   "location": 65,
+   "opening_time": "09:00:00",
+   "pk": 5,
+   "sort_order": 0
+  },
+  {
+   "closed": false,
+   "closing_time": "20:00:00",
+   "day": "TUES",
+   "location": 65,
+   "opening_time": "09:00:00",
+   "pk": 6,
+   "sort_order": 1
+  },
+  {
+   "closed": false,
+   "closing_time": "18:00:00",
+   "day": "WED",
+   "location": 65,
+   "opening_time": "06:00:00",
+   "pk": 7,
+   "sort_order": 2
+  },
+  {
+   "closed": false,
+   "closing_time": "22:00:00",
+   "day": "THUR",
+   "location": 65,
+   "opening_time": "09:00:00",
+   "pk": 8,
+   "sort_order": 3
+  },
+  {
+   "closed": false,
+   "closing_time": "20:00:00",
+   "day": "MON",
+   "location": 66,
+   "opening_time": "06:00:00",
+   "pk": 9,
+   "sort_order": 0
+  },
+  {
+   "closed": false,
+   "closing_time": "21:00:00",
+   "day": "TUES",
+   "location": 66,
+   "opening_time": "05:00:00",
+   "pk": 10,
+   "sort_order": 1
+  },
+  {
+   "closed": false,
+   "closing_time": "18:00:00",
+   "day": "WED",
+   "location": 66,
+   "opening_time": "08:00:00",
+   "pk": 11,
+   "sort_order": 2
+  },
+  {
+   "closed": false,
+   "closing_time": "19:00:00",
+   "day": "THUR",
+   "location": 66,
+   "opening_time": "07:00:00",
+   "pk": 12,
+   "sort_order": 3
+  },
+  {
+   "closed": false,
+   "closing_time": "18:00:00",
+   "day": "MON",
+   "location": 67,
+   "opening_time": "08:00:00",
+   "pk": 13,
+   "sort_order": 0
+  },
+  {
+   "closed": true,
+   "closing_time": null,
+   "day": "TUES",
+   "location": 67,
+   "opening_time": null,
+   "pk": 14,
+   "sort_order": 1
+  },
+  {
+   "closed": false,
+   "closing_time": "18:00:00",
+   "day": "WED",
+   "location": 67,
+   "opening_time": "09:00:00",
+   "pk": 15,
+   "sort_order": 2
+  },
+  {
+   "closed": false,
+   "closing_time": "18:00:00",
+   "day": "THUR",
+   "location": 67,
+   "opening_time": "09:00:00",
+   "pk": 16,
+   "sort_order": 3
+  },
+  {
+   "closed": false,
+   "closing_time": "18:00:00",
+   "day": "FRI",
+   "location": 67,
+   "opening_time": "09:00:00",
+   "pk": 17,
+   "sort_order": 4
+  },
+  {
+   "closed": false,
+   "closing_time": "13:00:00",
+   "day": "SAT",
+   "location": 67,
+   "opening_time": "07:00:00",
+   "pk": 18,
+   "sort_order": 5
+  },
+  {
+   "closed": true,
+   "closing_time": null,
+   "day": "SUN",
+   "location": 67,
+   "opening_time": null,
+   "pk": 19,
+   "sort_order": 6
+  },
+  {
+   "closed": false,
+   "closing_time": "18:00:00",
+   "day": "FRI",
+   "location": 65,
+   "opening_time": "09:00:00",
+   "pk": 20,
+   "sort_order": 4
+  },
+  {
+   "closed": false,
+   "closing_time": "13:00:00",
+   "day": "SAT",
+   "location": 65,
+   "opening_time": "09:00:00",
+   "pk": 21,
+   "sort_order": 5
+  },
+  {
+   "closed": true,
+   "closing_time": null,
+   "day": "SUN",
+   "location": 65,
+   "opening_time": null,
+   "pk": 22,
+   "sort_order": 6
+  },
+  {
+   "closed": false,
+   "closing_time": "17:00:00",
+   "day": "FRI",
+   "location": 64,
+   "opening_time": "08:00:00",
+   "pk": 23,
+   "sort_order": 4
+  },
+  {
+   "closed": true,
+   "closing_time": null,
+   "day": "SAT",
+   "location": 64,
+   "opening_time": null,
+   "pk": 24,
+   "sort_order": 5
+  },
+  {
+   "closed": true,
+   "closing_time": null,
+   "day": "SUN",
+   "location": 64,
+   "opening_time": null,
+   "pk": 25,
+   "sort_order": 6
+  },
+  {
+   "closed": true,
+   "closing_time": null,
+   "day": "FRI",
+   "location": 66,
+   "opening_time": null,
+   "pk": 26,
+   "sort_order": 4
+  },
+  {
+   "closed": false,
+   "closing_time": "19:00:00",
+   "day": "SAT",
+   "location": 66,
+   "opening_time": "07:00:00",
+   "pk": 27,
+   "sort_order": 5
+  },
+  {
+   "closed": false,
+   "closing_time": "12:00:00",
+   "day": "SUN",
+   "location": 66,
+   "opening_time": "09:00:00",
+   "pk": 28,
+   "sort_order": 6
+  },
+  {
+   "closed": false,
+   "closing_time": "18:00:00",
+   "day": "MON",
+   "location": 78,
+   "opening_time": "09:00:00",
+   "pk": 29,
+   "sort_order": 0
+  },
+  {
+   "closed": false,
+   "closing_time": "20:00:00",
+   "day": "TUES",
+   "location": 78,
+   "opening_time": "09:00:00",
+   "pk": 30,
+   "sort_order": 1
+  },
+  {
+   "closed": false,
+   "closing_time": "18:00:00",
+   "day": "WED",
+   "location": 78,
+   "opening_time": "06:00:00",
+   "pk": 31,
+   "sort_order": 2
+  },
+  {
+   "closed": false,
+   "closing_time": "22:00:00",
+   "day": "THUR",
+   "location": 78,
+   "opening_time": "09:00:00",
+   "pk": 32,
+   "sort_order": 3
+  },
+  {
+   "closed": false,
+   "closing_time": "18:00:00",
+   "day": "FRI",
+   "location": 78,
+   "opening_time": "09:00:00",
+   "pk": 33,
+   "sort_order": 4
+  },
+  {
+   "closed": false,
+   "closing_time": "13:00:00",
+   "day": "SAT",
+   "location": 78,
+   "opening_time": "09:00:00",
+   "pk": 34,
+   "sort_order": 5
+  },
+  {
+   "closed": true,
+   "closing_time": null,
+   "day": "SUN",
+   "location": 78,
+   "opening_time": null,
+   "pk": 35,
+   "sort_order": 6
+  },
+  {
+   "closed": false,
+   "closing_time": "18:00:00",
+   "day": "MON",
+   "location": 79,
+   "opening_time": "09:00:00",
+   "pk": 36,
+   "sort_order": 0
+  },
+  {
+   "closed": false,
+   "closing_time": "20:00:00",
+   "day": "TUES",
+   "location": 79,
+   "opening_time": "09:00:00",
+   "pk": 37,
+   "sort_order": 1
+  },
+  {
+   "closed": false,
+   "closing_time": "18:00:00",
+   "day": "WED",
+   "location": 79,
+   "opening_time": "06:00:00",
+   "pk": 38,
+   "sort_order": 2
+  },
+  {
+   "closed": false,
+   "closing_time": "22:00:00",
+   "day": "THUR",
+   "location": 79,
+   "opening_time": "09:00:00",
+   "pk": 39,
+   "sort_order": 3
+  },
+  {
+   "closed": false,
+   "closing_time": "18:00:00",
+   "day": "FRI",
+   "location": 79,
+   "opening_time": "09:00:00",
+   "pk": 40,
+   "sort_order": 4
+  },
+  {
+   "closed": false,
+   "closing_time": "13:00:00",
+   "day": "SAT",
+   "location": 79,
+   "opening_time": "09:00:00",
+   "pk": 41,
+   "sort_order": 5
+  },
+  {
+   "closed": true,
+   "closing_time": null,
+   "day": "SUN",
+   "location": 79,
+   "opening_time": null,
+   "pk": 42,
+   "sort_order": 6
+  }
+ ],
+ "page": [
+  {
+   "content_type": "wagtailcore.page",
+   "depth": 1,
+   "draft_title": "Root",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": null,
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": null,
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 1,
+   "owner": null,
+   "path": "0001",
+   "pk": 1,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "root",
+   "title": "Root",
+   "url_path": "/"
+  },
+  {
+   "content_type": "breads.breadsindexpage",
+   "depth": 3,
+   "draft_title": "Breads",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-10T11:34:11.560000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-03-22T06:54:24.677000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 11,
+   "owner": null,
+   "path": "000100020001",
+   "pk": 3,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": true,
+   "slug": "breads",
+   "title": "Breads",
+   "url_path": "/home/breads/"
+  },
+  {
+   "content_type": "breads.breadpage",
+   "depth": 4,
+   "draft_title": "Anadama",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-10T13:00:21.882000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-02-25T08:27:47.625000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": null,
+   "path": "0001000200010003",
+   "pk": 34,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "anadama-bread",
+   "title": "Anadama",
+   "url_path": "/home/breads/anadama-bread/"
+  },
+  {
+   "content_type": "breads.breadpage",
+   "depth": 4,
+   "draft_title": "Anpan",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-10T13:00:21.931000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-02-23T08:31:07.640000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": null,
+   "path": "0001000200010004",
+   "pk": 35,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "anpan",
+   "title": "Anpan",
+   "url_path": "/home/breads/anpan/"
+  },
+  {
+   "content_type": "breads.breadpage",
+   "depth": 4,
+   "draft_title": "Appam",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-10T13:00:21.980000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-02-23T08:14:23.196000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": null,
+   "path": "0001000200010005",
+   "pk": 36,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "appam-hoppers",
+   "title": "Appam",
+   "url_path": "/home/breads/appam-hoppers/"
+  },
+  {
+   "content_type": "breads.breadpage",
+   "depth": 4,
+   "draft_title": "Arepa",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-10T13:00:22.029000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-02-23T08:10:31.068000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": null,
+   "path": "0001000200010006",
+   "pk": 37,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "arepa",
+   "title": "Arepa",
+   "url_path": "/home/breads/arepa/"
+  },
+  {
+   "content_type": "breads.breadpage",
+   "depth": 4,
+   "draft_title": "Bagel",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-10T13:00:22.127000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-02-23T08:01:54.867000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": null,
+   "path": "0001000200010008",
+   "pk": 39,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "bagel",
+   "title": "Bagel",
+   "url_path": "/home/breads/bagel/"
+  },
+  {
+   "content_type": "breads.breadpage",
+   "depth": 4,
+   "draft_title": "Baguette",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-10T13:00:22.180000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-02-23T08:04:51.407000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": null,
+   "path": "0001000200010009",
+   "pk": 40,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "baguette-french-stick-french-bread",
+   "title": "Baguette",
+   "url_path": "/home/breads/baguette-french-stick-french-bread/"
+  },
+  {
+   "content_type": "breads.breadpage",
+   "depth": 4,
+   "draft_title": "Bammy",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-10T13:00:22.274000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-02-23T08:01:15.242000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": null,
+   "path": "000100020001000B",
+   "pk": 42,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "bammy",
+   "title": "Bammy",
+   "url_path": "/home/breads/bammy/"
+  },
+  {
+   "content_type": "breads.breadpage",
+   "depth": 4,
+   "draft_title": "Bazin",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-10T13:00:22.655000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-02-23T08:28:25.337000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": null,
+   "path": "000100020001000I",
+   "pk": 49,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "bazin",
+   "title": "Bazin",
+   "url_path": "/home/breads/bazin/"
+  },
+  {
+   "content_type": "breads.breadpage",
+   "depth": 4,
+   "draft_title": "Bhakri",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-10T13:00:22.866000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-02-23T08:26:10.026000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": null,
+   "path": "000100020001000M",
+   "pk": 53,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "bhakri",
+   "title": "Bhakri",
+   "url_path": "/home/breads/bhakri/"
+  },
+  {
+   "content_type": "breads.breadpage",
+   "depth": 4,
+   "draft_title": "Black bread",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-10T13:00:23.065000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-02-23T08:20:09.645000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": null,
+   "path": "000100020001000Q",
+   "pk": 57,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "black-bread",
+   "title": "Black bread",
+   "url_path": "/home/breads/black-bread/"
+  },
+  {
+   "content_type": "breads.breadpage",
+   "depth": 4,
+   "draft_title": "Bolani",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-10T13:00:23.169000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-02-23T08:08:39.568000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": null,
+   "path": "000100020001000S",
+   "pk": 59,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "bolani",
+   "title": "Bolani",
+   "url_path": "/home/breads/bolani/"
+  },
+  {
+   "content_type": "base.homepage",
+   "depth": 2,
+   "draft_title": "Welcome to the Wagtail Bakery!",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-10T16:24:31.388000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-03-29T18:24:51.618000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 6,
+   "owner": null,
+   "path": "00010002",
+   "pk": 60,
+   "search_description": "",
+   "seo_title": "Home",
+   "show_in_menus": false,
+   "slug": "home",
+   "title": "Welcome to the Wagtail Bakery!",
+   "url_path": "/home/"
+  },
+  {
+   "content_type": "blog.blogindexpage",
+   "depth": 3,
+   "draft_title": "Blog",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-10T16:25:47.179000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-04-23T20:04:30.432000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 6,
+   "owner": null,
+   "path": "000100020004",
+   "pk": 61,
+   "search_description": "",
+   "seo_title": "Wagtail Bakeries Blog",
+   "show_in_menus": true,
+   "slug": "blog",
+   "title": "Blog",
+   "url_path": "/home/blog/"
+  },
+  {
+   "content_type": "blog.blogpage",
+   "depth": 4,
+   "draft_title": "Tracking Wild Yeast",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-10T16:26:58.040000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": true,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-04-01T07:35:45.288000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": null,
+   "path": "0001000200040001",
+   "pk": 62,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "wild-yeast",
+   "title": "Tracking Wild Yeast",
+   "url_path": "/home/blog/wild-yeast/"
+  },
+  {
+   "content_type": "locations.locationsindexpage",
+   "depth": 3,
+   "draft_title": "Locations",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-10T16:39:04.527000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-03-06T02:26:16.335000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 6,
+   "owner": null,
+   "path": "000100020003",
+   "pk": 63,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": true,
+   "slug": "locations",
+   "title": "Locations",
+   "url_path": "/home/locations/"
+  },
+  {
+   "content_type": "locations.locationpage",
+   "depth": 4,
+   "draft_title": "Hof",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-10T16:39:55.909000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-03-29T17:50:19.047000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": null,
+   "path": "0001000200030001",
+   "pk": 64,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "new-york",
+   "title": "Hof",
+   "url_path": "/home/locations/new-york/"
+  },
+  {
+   "content_type": "locations.locationpage",
+   "depth": 4,
+   "draft_title": "Reykjavik",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-11T23:10:22.386000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-03-29T17:33:10.041000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": null,
+   "path": "0001000200030002",
+   "pk": 65,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "reykjavik",
+   "title": "Reykjavik",
+   "url_path": "/home/locations/reykjavik/"
+  },
+  {
+   "content_type": "locations.locationpage",
+   "depth": 4,
+   "draft_title": "Vik",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-11T23:13:20.488000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-03-29T18:03:09.098000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": null,
+   "path": "0001000200030003",
+   "pk": 66,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "london",
+   "title": "Vik",
+   "url_path": "/home/locations/london/"
+  },
+  {
+   "content_type": "locations.locationpage",
+   "depth": 4,
+   "draft_title": "Selfoss",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-11T23:15:58.149000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-03-29T17:29:33.457000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": null,
+   "path": "0001000200030004",
+   "pk": 67,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "wellington",
+   "title": "Selfoss",
+   "url_path": "/home/locations/wellington/"
+  },
+  {
+   "content_type": "blog.blogpage",
+   "depth": 4,
+   "draft_title": "Bread and Circuses",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-15T07:42:52.978000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-03-29T06:19:57.009000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": null,
+   "path": "0001000200040002",
+   "pk": 68,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "bread-circuses",
+   "title": "Bread and Circuses",
+   "url_path": "/home/blog/bread-circuses/"
+  },
+  {
+   "content_type": "base.formpage",
+   "depth": 3,
+   "draft_title": "Contact Us",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-15T16:55:56.085000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-02-15T17:08:05.684000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": null,
+   "path": "000100020006",
+   "pk": 69,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": true,
+   "slug": "contact-us",
+   "title": "Contact Us",
+   "url_path": "/home/contact-us/"
+  },
+  {
+   "content_type": "base.gallerypage",
+   "depth": 3,
+   "draft_title": "Gallery",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-17T07:51:47.230000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-02-22T07:57:12.151000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": 3,
+   "path": "000100020005",
+   "pk": 70,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": true,
+   "slug": "gallery",
+   "title": "Gallery",
+   "url_path": "/home/gallery/"
+  },
+  {
+   "content_type": "blog.blogpage",
+   "depth": 4,
+   "draft_title": "The Great Icelandic Baking Show",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-21T08:07:11.832000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-03-29T06:52:34.448000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": 3,
+   "path": "0001000200040003",
+   "pk": 72,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "icelandic-baking",
+   "title": "The Great Icelandic Baking Show",
+   "url_path": "/home/blog/icelandic-baking/"
+  },
+  {
+   "content_type": "blog.blogpage",
+   "depth": 4,
+   "draft_title": "The Joy of (Baking) Soda",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-21T08:12:04.176000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-03-29T06:58:56.151000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": 3,
+   "path": "0001000200040004",
+   "pk": 73,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "joy-baking-soda",
+   "title": "The Joy of (Baking) Soda",
+   "url_path": "/home/blog/joy-baking-soda/"
+  },
+  {
+   "content_type": "blog.blogpage",
+   "depth": 4,
+   "draft_title": "The Greatest Thing Since Sliced Bread",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-21T08:17:21.604000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": true,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-04-01T07:35:26.199000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": 3,
+   "path": "0001000200040005",
+   "pk": 74,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "sliced-bread",
+   "title": "The Greatest Thing Since Sliced Bread",
+   "url_path": "/home/blog/sliced-bread/"
+  },
+  {
+   "content_type": "base.standardpage",
+   "depth": 3,
+   "draft_title": "About",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-03-17T07:03:16.637000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-03-17T07:47:50.894000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": 3,
+   "path": "000100020007",
+   "pk": 76,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": true,
+   "slug": "about",
+   "title": "About",
+   "url_path": "/home/about/"
+  },
+  {
+   "content_type": "blog.blogpage",
+   "depth": 4,
+   "draft_title": "Desserts with Benefits",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-03-22T06:31:05.324000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-04-23T20:03:47.050000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": 3,
+   "path": "0001000200040006",
+   "pk": 77,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "desserts-benefits",
+   "title": "Desserts with Benefits",
+   "url_path": "/home/blog/desserts-benefits/"
+  },
+  {
+   "content_type": "locations.locationpage",
+   "depth": 4,
+   "draft_title": "Höfn",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-11T23:10:22.386000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-03-29T18:05:47.930000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": 3,
+   "path": "0001000200030005",
+   "pk": 78,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "hofn",
+   "title": "Höfn",
+   "url_path": "/home/locations/hofn/"
+  },
+  {
+   "content_type": "locations.locationpage",
+   "depth": 4,
+   "draft_title": "Akranes",
+   "expire_at": null,
+   "expired": false,
+   "first_published_at": "2019-02-11T23:10:22.386000+00:00",
+   "go_live_at": null,
+   "has_unpublished_changes": false,
+   "last_published_at": null,
+   "latest_revision_created_at": "2019-03-29T18:09:44.290000+00:00",
+   "live": true,
+   "locale": "en",
+   "locked": false,
+   "numchild": 0,
+   "owner": 3,
+   "path": "0001000200030006",
+   "pk": 79,
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "akranes",
+   "title": "Akranes",
+   "url_path": "/home/locations/akranes/"
+  }
+ ],
+ "search_query": [
+  {
+   "pk": 1,
+   "query_string": "chocolate"
+  },
+  {
+   "pk": 2,
+   "query_string": "london"
+  },
+  {
+   "pk": 3,
+   "query_string": "circus"
+  }
+ ],
+ "search_query_daily_hits": [
+  {
+   "date": "2019-02-11",
+   "hits": 2,
+   "pk": 1,
+   "query": 1
+  },
+  {
+   "date": "2019-02-15",
+   "hits": 1,
+   "pk": 2,
+   "query": 2
+  },
+  {
+   "date": "2019-02-24",
+   "hits": 1,
+   "pk": 3,
+   "query": 3
+  }
+ ],
+ "site": [
+  {
+   "hostname": "127.0.0.1",
+   "is_default_site": true,
+   "pk": 2,
+   "port": 8000,
+   "root_page": 60,
+   "site_name": "Wagtail Bakery"
+  }
+ ],
+ "tag": [
+  {
+   "name": "pineapple",
+   "pk": 1,
+   "slug": "pineapple"
+  },
+  {
+   "name": "bike",
+   "pk": 2,
+   "slug": "bike"
+  },
+  {
+   "name": "yeast",
+   "pk": 3,
+   "slug": "yeast"
+  },
+  {
+   "name": "fermentation",
+   "pk": 4,
+   "slug": "fermentation"
+  },
+  {
+   "name": "economics",
+   "pk": 5,
+   "slug": "economics"
+  },
+  {
+   "name": "europe",
+   "pk": 6,
+   "slug": "europe"
+  },
+  {
+   "name": "baking",
+   "pk": 7,
+   "slug": "baking"
+  },
+  {
+   "name": "grain",
+   "pk": 8,
+   "slug": "grain"
+  },
+  {
+   "name": "soda",
+   "pk": 9,
+   "slug": "soda"
+  },
+  {
+   "name": "sandwich",
+   "pk": 10,
+   "slug": "sandwich"
+  },
+  {
+   "name": "dessert",
+   "pk": 11,
+   "slug": "dessert"
+  },
+  {
+   "name": "pie",
+   "pk": 12,
+   "slug": "pie"
+  },
+  {
+   "name": "fire",
+   "pk": 13,
+   "slug": "fire"
+  }
+ ],
+ "user": [
+  {
+   "date_joined": "2019-02-17T07:37:53.700000+00:00",
+   "email": "admin@example.com",
+   "first_name": "Admin",
+   "groups": [],
+   "is_active": true,
+   "is_staff": true,
+   "is_superuser": true,
+   "last_login": "2019-04-23T19:58:19.460000+00:00",
+   "last_name": "User",
+   "password": "pbkdf2_sha256$30000$eIoVnauBvLhA$aPWJSlHK+F/rW7SKunxJ/RnXNQHx0uh6K/kVRyPn0XY=",
+   "pk": 3,
+   "user_permissions": [],
+   "username": "admin"
+  }
+ ]
+}

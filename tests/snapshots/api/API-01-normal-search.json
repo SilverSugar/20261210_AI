@@ -1,0 +1,23 @@
+{
+ "body": {
+  "items": [
+   {
+    "id": 62,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/62/",
+     "first_published_at": "2019-02-10T16:26:58.040000Z",
+     "html_url": "http://127.0.0.1:8000/blog/wild-yeast/",
+     "locale": "en",
+     "slug": "wild-yeast",
+     "type": "blog.BlogPage"
+    },
+    "title": "Tracking Wild Yeast"
+   }
+  ],
+  "meta": {
+   "total_count": 1
+  }
+ },
+ "location": null,
+ "status": 200
+}

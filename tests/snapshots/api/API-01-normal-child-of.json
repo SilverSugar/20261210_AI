@@ -1,0 +1,71 @@
+{
+ "body": {
+  "items": [
+   {
+    "id": 59,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/59/",
+     "first_published_at": "2019-02-10T13:00:23.169000Z",
+     "html_url": "http://127.0.0.1:8000/breads/bolani/",
+     "locale": "en",
+     "slug": "bolani",
+     "type": "breads.BreadPage"
+    },
+    "title": "Bolani"
+   },
+   {
+    "id": 57,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/57/",
+     "first_published_at": "2019-02-10T13:00:23.065000Z",
+     "html_url": "http://127.0.0.1:8000/breads/black-bread/",
+     "locale": "en",
+     "slug": "black-bread",
+     "type": "breads.BreadPage"
+    },
+    "title": "Black bread"
+   },
+   {
+    "id": 53,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/53/",
+     "first_published_at": "2019-02-10T13:00:22.866000Z",
+     "html_url": "http://127.0.0.1:8000/breads/bhakri/",
+     "locale": "en",
+     "slug": "bhakri",
+     "type": "breads.BreadPage"
+    },
+    "title": "Bhakri"
+   },
+   {
+    "id": 49,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/49/",
+     "first_published_at": "2019-02-10T13:00:22.655000Z",
+     "html_url": "http://127.0.0.1:8000/breads/bazin/",
+     "locale": "en",
+     "slug": "bazin",
+     "type": "breads.BreadPage"
+    },
+    "title": "Bazin"
+   },
+   {
+    "id": 42,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/42/",
+     "first_published_at": "2019-02-10T13:00:22.274000Z",
+     "html_url": "http://127.0.0.1:8000/breads/bammy/",
+     "locale": "en",
+     "slug": "bammy",
+     "type": "breads.BreadPage"
+    },
+    "title": "Bammy"
+   }
+  ],
+  "meta": {
+   "total_count": 11
+  }
+ },
+ "location": null,
+ "status": 200
+}

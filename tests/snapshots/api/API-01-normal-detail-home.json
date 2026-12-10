@@ -1,0 +1,21 @@
+{
+ "body": {
+  "id": 60,
+  "meta": {
+   "alias_of": null,
+   "detail_url": "http://127.0.0.1:8000/api/v2/pages/60/",
+   "first_published_at": "2019-02-10T16:24:31.388000Z",
+   "html_url": "http://127.0.0.1:8000/",
+   "locale": "en",
+   "parent": null,
+   "search_description": "",
+   "seo_title": "Home",
+   "show_in_menus": false,
+   "slug": "home",
+   "type": "base.HomePage"
+  },
+  "title": "Welcome to the Wagtail Bakery!"
+ },
+ "location": null,
+ "status": 200
+}

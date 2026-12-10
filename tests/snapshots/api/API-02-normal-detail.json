@@ -1,0 +1,16 @@
+{
+ "body": {
+  "height": 831,
+  "id": 9,
+  "meta": {
+   "detail_url": "http://127.0.0.1:8000/api/v2/images/9/",
+   "download_url": "/media/original_images/breads1.jpg",
+   "tags": [],
+   "type": "wagtailimages.Image"
+  },
+  "title": "Breads 1",
+  "width": 1080
+ },
+ "location": null,
+ "status": 200
+}

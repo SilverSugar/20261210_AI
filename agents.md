@@ -24,7 +24,7 @@
 | 아이콘 | Bootstrap Glyphicons + Font Awesome 4 (`wagtailfontawesome`), 관리자 메뉴는 `fa-*` |
 | 다국어 | `WAGTAIL_I18N_ENABLED`, 언어 en/de/ar, `simple_translation` |
 | 데모 데이터 | `base/fixtures/bakerydemo.json`(페이지 31, 이미지 37 등)과 `base/fixtures/media/`, 명령은 `load_initial_data` |
-| 테스트 | **0개** |
+| 테스트 | 원본은 0개. 기준점 회귀 테스트 178개를 추가했다(6절, `tests/README.md`) |
 
 ### 페이지 트리 (fixture 기준)
 
@@ -170,8 +170,9 @@
 | F6 | 범위 결정 | 이번 목표는 **화면을 그대로** 두는 것이다. 프런트는 보안 패치 버전으로 교체하는 데 그치고, BS5 마크업 전환은 별도 단계로 분리한다 |
 
 ### 3.4 테스트 0개
-- 단위, 통합, E2E 테스트가 하나도 없다. 회귀를 판단할 근거가 없으므로 **업그레이드 전에 기준점 테스트부터** 만든다.
-- CI도 없다. `.travis.yml`은 Travis Docker push 전용이고 사실상 죽은 설정이다.
+- 원본에는 단위, 통합, E2E 테스트가 하나도 없었다. 그래서 **업그레이드 전에 기준점 테스트부터** 만들었다(6절).
+- CI도 없다. `.travis.yml`은 Travis Docker push 전용이고 사실상 죽은 설정이다. 전체 회귀는 아직 로컬에서 `tools/impact.py --full --run`으로만 돈다.
+- 관리자(Wagtail admin) 편집 기능은 이번 테스트 범위 밖이다(유저 화면과 외부 API만 대상).
 
 ### 3.5 기타 (최적의 프로젝트를 위해)
 
@@ -185,6 +186,11 @@
 | E6 | 린트와 포맷 | `setup.cfg`의 flake8 설정뿐이다. ruff 도입 후보 |
 | E7 | 문서 | `readme.md`가 Python 3.9와 virtualenv 기준이다 |
 | E8 | 관측성 | 로깅 설정이 없다 |
+| E9 | 영업 중 표시의 요일 코드 | 저장값 `TUES`/`THUR`와 `strftime('%a')`의 `TUE`/`THU`가 달라 **화·목은 늘 '닫힘'**으로 나온다. 테스트 `LOC-03-boundary-tuesday-legacy-day-code`가 이 동작을 고정한다 |
+| E10 | 블로그 태그 링크 | 태그 링크가 `/blog/tags/<slug>`(끝 슬래시 없음)로 나가 매번 301을 한 번 거친다(`BLOG-03`) |
+| E11 | 문의 폼 오류 표시 | 템플릿이 제목(`subject`) 오류 문구만 보여 준다. 이메일 형식이나 빈 본문 오류는 폼만 다시 보이고 문구가 없다(`FORM-03`) |
+| E12 | 미사용 템플릿 | `search/search_box.html`(파라미터 이름이 `query`라 뷰의 `q`와 다르다), `tags/sidebar_menu.html`, `tags/table_of_contents_menu.html`을 어디서도 쓰지 않는다(`features.json` inert) |
+| E13 | 검색 결과 | DB 백엔드에서는 About 등 일반 페이지가 검색되지 않는다(`SEARCH-01-boundary-about-page-not-searched`) |
 
 ---
 
@@ -193,8 +199,8 @@
 | # | 조건 | 검증 방법 |
 |---|---|---|
 | 1 | **Wagtail 8.1 · Django 6 · Python 3.12로 돈다** | `.venv`가 Python 3.12이고, `python -c "import django, wagtail; print(django.VERSION, wagtail.__version__)"`, `manage.py check --deploy`(production 설정), `makemigrations --check`, `migrate`가 모두 성공한다. `runserver`로 실제 기동을 확인한다 |
-| 2 | **유저가 쓰는 기능이 그대로다** | 2.1–2.11 체크리스트 전 항목을 통과한다. 페이지별 HTTP 상태와 핵심 텍스트·링크를 비교하는 자동 테스트와, 주요 화면 스크린샷 비교를 함께 쓴다 |
-| 3 | **외부 연동 API 응답과 DB 데이터가 그대로다** | 기준점에서 저장한 `/api/v2/*`, `/sitemap.xml` 응답 JSON/XML 스냅샷과 비교한다(허용 차이는 2.12 규칙대로 기록). `dumpdata`(앱 모델, StreamField 본문, 폼 제출, 검색 hit)를 정규화해 전후가 동일함을 보인다 |
+| 2 | **유저가 쓰는 기능이 그대로다** | `tests/functional`의 기능 테스트(LAYOUT·HOME·PAGE·STREAM·BLOG·BREAD·LOC·GALLERY·FORM·SEARCH·MEDIA)가 **수정 없이** 통과한다. 주요 화면은 사람이 브라우저로 한 번 더 본다 |
+| 3 | **외부 연동 API 응답과 DB 데이터가 그대로다** | `tests/api`(API-01–04)가 기준점 스냅샷(`tests/snapshots/api`, `sitemap`)과 일치한다(허용 차이는 2.12 규칙). `tests/data`(DATA-01)가 통과하고, 실제 작업본 DB는 `tools/db_snapshot.py compare tests/snapshots/db/workdb-legacy.json <업그레이드 후 덤프>`가 일치한다 |
 | 4 | **기준점과 올린 결과가 커밋되어 있다** | ① 기준점 커밋: 레거시 상태에 회귀 테스트와 스냅샷을 추가하고 통과시킨 커밋. ② 업그레이드 커밋: 같은 테스트가 수정 없이 통과하는 커밋. 둘 다 `origin`에 push한다 |
 
 ---
@@ -207,3 +213,23 @@
 4. **동작 변경 금지**: 3.5의 E 항목은 기록만 한다. 고치려면 별도 작업으로 분리한다.
 5. **비밀 값**: 새로운 시크릿을 코드에 넣지 않는다. push 전에 보안 점검을 한다.
 6. **도구**: 패키지는 `uv pip`나 `uv lock`으로 관리한다(`.venv`에 pip 없음). 셸은 Windows PowerShell 또는 Git Bash를 쓴다.
+7. **변경 중에는 선별 실행**: 코드를 바꿀 때마다 `tools/impact.py --run`으로 영향받는 테스트만 돌린다.
+8. **병합·커밋 전에는 전체 회귀**: `tools/impact.py --full --run`이 전부 통과해야 커밋하고 병합한다.
+9. **스냅샷은 기준점에서만 뜬다**: 업그레이드 중에 `--snapshot-update`를 쓰지 않는다.
+
+---
+
+## 6. 테스트 체계
+
+상세 기준은 `tests/README.md`에 있다. 요약은 다음과 같다.
+
+| 항목 | 위치 | 요약 |
+|---|---|---|
+| 기능 ID와 소스 매핑 | `tests/features.json` | 34개 기능(`LAYOUT-01`…`HARNESS-01`), 기능→소스 매핑, global·ignore·inert 규칙 |
+| 기능→테스트 매핑 | 각 테스트의 `@pytest.mark.feature` | `tools/impact.py map`으로 조회한다 |
+| Given–When–Then | 테스트 본문의 `# Given / # When / # Then` | 외부에서 관측되는 결과만 검증한다 |
+| Fixture | `tests/conftest.py` | 세션당 한 번 `load_initial_data`, 테스트마다 롤백, `at_time`으로 시각 고정 |
+| Factory | `tests/support/factories.py` | 이미지, 문서, 원산지·종류·재료, 사람, 빵·블로그·지점 페이지 |
+| Parameterized | `tests/support/cases.py` | `Case(id, kind=normal·boundary·error, given, expect)` |
+| 영향 분석 | `tools/impact.py` | Git Diff → 정적 의존 그래프 → 기능 → 테스트. 불명확하면 전체를 돌린다 |
+| 하네스 | `tests/harness/` | 공통 기준 위반과 매핑 누락을 잡는다 |

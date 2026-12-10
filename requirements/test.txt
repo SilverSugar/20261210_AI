@@ -1,0 +1,9 @@
+# 테스트 전용 의존성.
+# 레거시(Py3.10·Django 4.0·Wagtail 2.16)와 목표(Py3.12·Django 6·Wagtail 8.1) 양쪽에서 같은 판으로 돈다.
+# 설치: python ../setup/kituv.py pip install -p .venv -r requirements/test.txt
+pytest==8.3.5
+pytest-django==4.9.0
+factory-boy==3.3.3
+freezegun==1.5.1
+# HTML 검증용. Wagtail이 이미 의존하므로 판은 Wagtail 쪽 제약을 따른다(고정하지 않는다).
+beautifulsoup4

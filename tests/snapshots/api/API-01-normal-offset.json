@@ -1,0 +1,71 @@
+{
+ "body": {
+  "items": [
+   {
+    "id": 74,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/74/",
+     "first_published_at": "2019-02-21T08:17:21.604000Z",
+     "html_url": "http://127.0.0.1:8000/blog/sliced-bread/",
+     "locale": "en",
+     "slug": "sliced-bread",
+     "type": "blog.BlogPage"
+    },
+    "title": "The Greatest Thing Since Sliced Bread"
+   },
+   {
+    "id": 77,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/77/",
+     "first_published_at": "2019-03-22T06:31:05.324000Z",
+     "html_url": "http://127.0.0.1:8000/blog/desserts-benefits/",
+     "locale": "en",
+     "slug": "desserts-benefits",
+     "type": "blog.BlogPage"
+    },
+    "title": "Desserts with Benefits"
+   },
+   {
+    "id": 70,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/70/",
+     "first_published_at": "2019-02-17T07:51:47.230000Z",
+     "html_url": "http://127.0.0.1:8000/gallery/",
+     "locale": "en",
+     "slug": "gallery",
+     "type": "base.GalleryPage"
+    },
+    "title": "Gallery"
+   },
+   {
+    "id": 69,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/69/",
+     "first_published_at": "2019-02-15T16:55:56.085000Z",
+     "html_url": "http://127.0.0.1:8000/contact-us/",
+     "locale": "en",
+     "slug": "contact-us",
+     "type": "base.FormPage"
+    },
+    "title": "Contact Us"
+   },
+   {
+    "id": 76,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/76/",
+     "first_published_at": "2019-03-17T07:03:16.637000Z",
+     "html_url": "http://127.0.0.1:8000/about/",
+     "locale": "en",
+     "slug": "about",
+     "type": "base.StandardPage"
+    },
+    "title": "About"
+   }
+  ],
+  "meta": {
+   "total_count": 30
+  }
+ },
+ "location": null,
+ "status": 200
+}

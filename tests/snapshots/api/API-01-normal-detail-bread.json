@@ -1,0 +1,29 @@
+{
+ "body": {
+  "id": 35,
+  "meta": {
+   "alias_of": null,
+   "detail_url": "http://127.0.0.1:8000/api/v2/pages/35/",
+   "first_published_at": "2019-02-10T13:00:21.931000Z",
+   "html_url": "http://127.0.0.1:8000/breads/anpan/",
+   "locale": "en",
+   "parent": {
+    "id": 3,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/3/",
+     "html_url": "http://127.0.0.1:8000/breads/",
+     "type": "breads.BreadsIndexPage"
+    },
+    "title": "Breads"
+   },
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "anpan",
+   "type": "breads.BreadPage"
+  },
+  "title": "Anpan"
+ },
+ "location": null,
+ "status": 200
+}

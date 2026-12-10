@@ -1,0 +1,14 @@
+{
+ "body": {
+  "id": "<id>",
+  "meta": {
+   "detail_url": "http://127.0.0.1:8000/api/v2/documents/1/",
+   "download_url": "http://127.0.0.1:8000/documents/<id>/<file>",
+   "tags": [],
+   "type": "wagtaildocs.Document"
+  },
+  "title": "Price list"
+ },
+ "location": null,
+ "status": 200
+}

@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "about": "기능-소스코드-테스트 매핑. 기능→소스는 여기에, 기능→테스트는 각 테스트의 @pytest.mark.feature(...)에 둔다. 조회: python tools/impact.py map. 정합성은 tests/harness 가 검사한다.",
+  "rules": {
+    "global": {
+      "reason": "모든 기능에 영향을 주거나 영향 범위를 확정할 수 없다 → 전체 회귀 실행",
+      "patterns": [
+        "bakerydemo/settings/*",
+        "bakerydemo/urls.py",
+        "bakerydemo/wsgi.py",
+        "bakerydemo/__init__.py",
+        "bakerydemo/*/__init__.py",
+        "bakerydemo/*/migrations/*",
+        "bakerydemo/base/fixtures/*",
+        "bakerydemo/base/management/*",
+        "manage.py",
+        "requirements.txt",
+        "requirements/*",
+        "runtime.txt",
+        "pytest.ini",
+        "setup.cfg",
+        "tests/conftest.py",
+        "tests/__init__.py",
+        "tests/*/__init__.py",
+        "tests/support/*",
+        "tests/features.json",
+        "tests/snapshots/*"
+      ]
+    },
+    "ignore": {
+      "reason": "테스트 결과에 영향이 없다(문서·배포·편집기 설정) → 테스트를 고르지 않는다",
+      "patterns": [
+        "*.md",
+        "LICENSE",
+        ".gitignore",
+        ".gitattributes",
+        ".dockerignore",
+        "Dockerfile",
+        "docker-compose.yml",
+        "docker-entrypoint.sh",
+        "Procfile",
+        "app.json",
+        "stellar.yaml",
+        "Vagrantfile",
+        "vagrant/*",
+        ".gitpod.yml",
+        ".gitpod.dockerfile",
+        ".travis.yml",
+        "bakerydemo/media/.gitignore",
+        "bakerydemo/settings/local.py.example",
+        "bakerydemo/settings/local.py.docker-compose-example"
+      ]
+    },
+    "inert": {
+      "reason": "어떤 코드·템플릿도 참조하지 않는 파일. 이 파일을 쓰기 시작하면 참조하는 쪽이 바뀌므로 그쪽에서 잡힌다",
+      "patterns": [
+        "bakerydemo/templates/search/search_box.html",
+        "bakerydemo/templates/tags/sidebar_menu.html",
+        "bakerydemo/templates/tags/table_of_contents_menu.html",
+        "bakerydemo/base/wagtail_hooks.py"
+      ]
+    }
+  },
+  "features": {
+    "LAYOUT-01": {
+      "name": "상단 메뉴(메뉴 표시 페이지, 드롭다운, 현재 위치 active)",
+      "sources": ["bakerydemo/templates/includes/header.html", "bakerydemo/templates/tags/top_menu.html", "bakerydemo/templates/tags/top_menu_children.html", "bakerydemo/base/templatetags/navigation_tags.py"]
+    },
+    "LAYOUT-02": {
+      "name": "브레드크럼(홈 아이콘, 조상 링크, 현재 페이지)",
+      "sources": ["bakerydemo/templates/tags/breadcrumbs.html", "bakerydemo/base/templatetags/navigation_tags.py"]
+    },
+    "LAYOUT-03": {
+      "name": "푸터(FooterText 스니펫, 소셜 링크 아이콘)",
+      "sources": ["bakerydemo/templates/includes/footer.html", "bakerydemo/templates/base/include/footer_text.html", "bakerydemo/base/templatetags/navigation_tags.py", "bakerydemo/base/models.py"]
+    },
+    "LAYOUT-04": {
+      "name": "공통 자산(CSS·JS·웹폰트·아이콘 폰트)이 모든 페이지에 연결되고 실제로 존재한다",
+      "sources": ["bakerydemo/templates/base.html", "bakerydemo/templates/includes/head.html", "bakerydemo/static/*"]
+    },
+    "LAYOUT-05": {
+      "name": "없는 주소는 404 페이지",
+      "sources": ["bakerydemo/templates/404.html", "bakerydemo/templates/500.html"]
+    },
+    "LAYOUT-06": {
+      "name": "헤더 검색창 → /search 로 이동",
+      "sources": ["bakerydemo/templates/includes/header.html"],
+      "depends_on": ["SEARCH-01"]
+    },
+    "HOME-01": {
+      "name": "홈(히어로, CTA, 프로모, 추천 섹션 1·2·3, 본문)",
+      "sources": ["bakerydemo/templates/base/home_page.html", "bakerydemo/base/models.py"]
+    },
+    "PAGE-01": {
+      "name": "일반 페이지 About(헤더 이미지, 소개, 본문)",
+      "sources": ["bakerydemo/templates/base/standard_page.html", "bakerydemo/templates/base/include/header.html", "bakerydemo/base/models.py"]
+    },
+    "STREAM-01": {
+      "name": "본문 블록(제목, 문단, 이미지, 인용, 임베드) 렌더링",
+      "sources": ["bakerydemo/base/blocks.py", "bakerydemo/templates/blocks/*"]
+    },
+    "BLOG-01": {
+      "name": "블로그 목록(게시일 내림차순, 태그 목록, 작성자)",
+      "sources": ["bakerydemo/blog/models.py", "bakerydemo/templates/blog/blog_index_page.html", "bakerydemo/templates/base/include/header-index.html"]
+    },
+    "BLOG-02": {
+      "name": "블로그 글(부제, 소개, 작성자, 게시일, 본문, 태그 링크)",
+      "sources": ["bakerydemo/blog/models.py", "bakerydemo/templates/blog/blog_page.html", "bakerydemo/templates/base/include/header-hero.html"]
+    },
+    "BLOG-03": {
+      "name": "블로그 태그 경로 /blog/tags/, /blog/tags/<slug>/ (없는 태그 → 안내 메시지 + 목록으로)",
+      "sources": ["bakerydemo/blog/models.py", "bakerydemo/templates/blog/blog_index_page.html", "bakerydemo/templates/includes/messages.html"],
+      "depends_on": ["BLOG-01"]
+    },
+    "BREAD-01": {
+      "name": "빵 목록(최신순, 12개씩 페이지네이션, 잘못된 page 처리)",
+      "sources": ["bakerydemo/breads/models.py", "bakerydemo/templates/breads/breads_index_page.html", "bakerydemo/templates/includes/pagination.html"]
+    },
+    "BREAD-02": {
+      "name": "빵 상세(원산지, 종류, 재료)",
+      "sources": ["bakerydemo/breads/models.py", "bakerydemo/templates/breads/bread_page.html"]
+    },
+    "LOC-01": {
+      "name": "지점 목록(제목순, 주소, 지도 링크)",
+      "sources": ["bakerydemo/locations/models.py", "bakerydemo/templates/locations/locations_index_page.html"]
+    },
+    "LOC-02": {
+      "name": "지점 상세(주소, 요일별 영업시간, 휴무)",
+      "sources": ["bakerydemo/locations/models.py", "bakerydemo/locations/choices.py", "bakerydemo/templates/locations/location_page.html"]
+    },
+    "LOC-03": {
+      "name": "지점 영업 중/종료 표시(서버 시각 기준)",
+      "sources": ["bakerydemo/locations/models.py", "bakerydemo/templates/locations/location_page.html"]
+    },
+    "LOC-04": {
+      "name": "Google 지도 연동(좌표, API 키, initMap 콜백)",
+      "sources": ["bakerydemo/locations/models.py", "bakerydemo/templates/locations/location_page.html"]
+    },
+    "LOC-05": {
+      "name": "지점 좌표(lat_long) 형식 검증",
+      "sources": ["bakerydemo/locations/models.py"]
+    },
+    "GALLERY-01": {
+      "name": "갤러리(선택한 컬렉션의 이미지 그리드)",
+      "sources": ["bakerydemo/templates/base/gallery_page.html", "bakerydemo/templates/tags/gallery.html", "bakerydemo/base/templatetags/gallery_tags.py", "bakerydemo/base/models.py"]
+    },
+    "FORM-01": {
+      "name": "문의 폼 표시(필드 5개, CSRF, 도움말)",
+      "sources": ["bakerydemo/templates/base/form_page.html", "bakerydemo/base/models.py"]
+    },
+    "FORM-02": {
+      "name": "문의 폼 제출(저장, 이메일 발송, 감사 페이지)",
+      "sources": ["bakerydemo/base/models.py", "bakerydemo/templates/base/form_page_landing.html"],
+      "depends_on": ["FORM-01"]
+    },
+    "FORM-03": {
+      "name": "문의 폼 검증 오류(필수값, 이메일 형식, 선택지)",
+      "sources": ["bakerydemo/base/models.py", "bakerydemo/templates/base/form_page.html"],
+      "depends_on": ["FORM-01"]
+    },
+    "SEARCH-01": {
+      "name": "검색 결과(블로그·빵·지점, 결과 없음, 검색어 없음)",
+      "sources": ["bakerydemo/search/views.py", "bakerydemo/templates/search/search_results.html"]
+    },
+    "SEARCH-02": {
+      "name": "검색 결과 페이지네이션(10개씩, 잘못된 page 처리)",
+      "sources": ["bakerydemo/search/views.py"],
+      "depends_on": ["SEARCH-01"]
+    },
+    "SEARCH-03": {
+      "name": "검색어 기록(검색어별 hit 수)",
+      "sources": ["bakerydemo/search/views.py"],
+      "depends_on": ["SEARCH-01"]
+    },
+    "MEDIA-01": {
+      "name": "이미지 렌디션(필터 규격대로 크기·URL 생성, 파일 존재)",
+      "sources": ["bakerydemo/templates/base/home_page.html", "bakerydemo/templates/base/include/header-hero.html", "bakerydemo/templates/base/include/header.html", "bakerydemo/templates/blocks/image_block.html", "bakerydemo/templates/blog/blog_index_page.html", "bakerydemo/templates/breads/breads_index_page.html", "bakerydemo/templates/locations/locations_index_page.html", "bakerydemo/templates/tags/gallery.html"]
+    },
+    "MEDIA-02": {
+      "name": "문서 다운로드 /documents/<id>/<파일명>",
+      "sources": ["bakerydemo/urls.py"]
+    },
+    "API-01": {
+      "name": "Pages API /api/v2/pages/ (목록, 필터, 상세, find, 오류)",
+      "sources": ["bakerydemo/api.py"]
+    },
+    "API-02": {
+      "name": "Images API /api/v2/images/",
+      "sources": ["bakerydemo/api.py"]
+    },
+    "API-03": {
+      "name": "Documents API /api/v2/documents/",
+      "sources": ["bakerydemo/api.py"]
+    },
+    "API-04": {
+      "name": "사이트맵 /sitemap.xml",
+      "sources": ["bakerydemo/urls.py", "bakerydemo/base/models.py", "bakerydemo/blog/models.py", "bakerydemo/breads/models.py", "bakerydemo/locations/models.py"]
+    },
+    "DATA-01": {
+      "name": "데모 데이터(DB)가 논리적으로 그대로다",
+      "sources": ["bakerydemo/base/models.py", "bakerydemo/blog/models.py", "bakerydemo/breads/models.py", "bakerydemo/locations/models.py", "bakerydemo/base/fixtures/*", "bakerydemo/*/migrations/*", "bakerydemo/base/management/*"]
+    },
+    "HARNESS-01": {
+      "name": "테스트 하네스(공통 기준 준수, 매핑 정합성, 영향 분석 도구)",
+      "sources": ["tests/harness/*", "tools/*", "tests/features.json", "pytest.ini"]
+    }
+  }
+}

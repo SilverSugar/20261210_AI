@@ -1,0 +1,51 @@
+{
+ "body": {
+  "items": [
+   {
+    "id": 24,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/images/24/",
+     "download_url": "/media/original_images/soda_bread.jpg",
+     "tags": [],
+     "type": "wagtailimages.Image"
+    },
+    "title": "Soda Bread"
+   },
+   {
+    "id": 25,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/images/25/",
+     "download_url": "/media/original_images/sliced.jpg",
+     "tags": [],
+     "type": "wagtailimages.Image"
+    },
+    "title": "Sandwich Bread"
+   },
+   {
+    "id": 26,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/images/26/",
+     "download_url": "/media/original_images/Anadama_bread_1.jpg",
+     "tags": [],
+     "type": "wagtailimages.Image"
+    },
+    "title": "Anadama_bread"
+   },
+   {
+    "id": 39,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/images/39/",
+     "download_url": "/media/original_images/Sourdough_rye_with_walnuts.jpg",
+     "tags": [],
+     "type": "wagtailimages.Image"
+    },
+    "title": "Rye Bread"
+   }
+  ],
+  "meta": {
+   "total_count": 4
+  }
+ },
+ "location": null,
+ "status": 200
+}

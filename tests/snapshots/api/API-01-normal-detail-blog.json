@@ -1,0 +1,29 @@
+{
+ "body": {
+  "id": 62,
+  "meta": {
+   "alias_of": null,
+   "detail_url": "http://127.0.0.1:8000/api/v2/pages/62/",
+   "first_published_at": "2019-02-10T16:26:58.040000Z",
+   "html_url": "http://127.0.0.1:8000/blog/wild-yeast/",
+   "locale": "en",
+   "parent": {
+    "id": 61,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/61/",
+     "html_url": "http://127.0.0.1:8000/blog/",
+     "type": "blog.BlogIndexPage"
+    },
+    "title": "Blog"
+   },
+   "search_description": "",
+   "seo_title": "",
+   "show_in_menus": false,
+   "slug": "wild-yeast",
+   "type": "blog.BlogPage"
+  },
+  "title": "Tracking Wild Yeast"
+ },
+ "location": null,
+ "status": 200
+}
